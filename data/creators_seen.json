@@ -43,6 +43,10 @@
 "Food"
 ]
 },
+"-1yjJkGu_SA": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "-22yJYfcfis": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -68,7 +72,8 @@
 "-4hTuINGWv0": {
 "first_seen": "2026-11-26",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "-5XnwPwrn6Y": {
@@ -185,6 +190,12 @@
 "Food"
 ]
 },
+"-HsYA5PoPzE": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
+]
+},
 "-JTmiNHEyB0": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -219,6 +230,12 @@
 "first_seen": "2026-11-13",
 "topics": [
 "History & culture"
+]
+},
+"-OnK9iT8wqI": {
+"first_seen": "2026-11-28",
+"topics": [
+"Living there"
 ]
 },
 "-P3oY9Fg15g": {
@@ -790,6 +807,10 @@
 "More sights"
 ]
 },
+"0KayviV_vII": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "0KpciCofDf8": {
 "first_seen": "2026-11-23",
 "topics": []
@@ -870,7 +891,9 @@
 },
 "0TKAekIm6ZM": {
 "first_seen": "2026-11-27",
-"topics": []
+"topics": [
+"Food"
+]
 },
 "0TKXGH3VNPk": {
 "first_seen": "2026-11-17",
@@ -1027,6 +1050,10 @@
 },
 "0kw9uHbwhpk": {
 "first_seen": "2026-11-10",
+"topics": []
+},
+"0lVKJ7H6j2g": {
+"first_seen": "2026-11-28",
 "topics": []
 },
 "0oFQKGSqHXc": {
@@ -1696,6 +1723,10 @@
 "More sights"
 ]
 },
+"1yyyv8yF1UU": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "1zBY8-8ps2k": {
 "first_seen": "2026-11-18",
 "topics": [
@@ -1718,10 +1749,22 @@
 "More sights"
 ]
 },
+"222VSY3AwRg": {
+"first_seen": "2026-11-28",
+"topics": [
+"Resorts & shows"
+]
+},
 "22VlvchGMyo": {
 "first_seen": "2026-11-16",
 "topics": [
 "Getting there"
+]
+},
+"23wwqNBBYSU": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
 ]
 },
 "247DwL0C-1M": {
@@ -1734,6 +1777,12 @@
 "first_seen": "2026-11-05",
 "topics": [
 "Grand Prix"
+]
+},
+"24N8tI59008": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
 ]
 },
 "25FCi_m8Qzo": {
@@ -1838,6 +1887,10 @@
 "topics": [
 "Festivals"
 ]
+},
+"2JAH6l7ggwY": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "2JF9Y9BPOsk": {
 "first_seen": "2026-11-24",
@@ -2248,6 +2301,12 @@
 "first_seen": "2026-11-15",
 "topics": []
 },
+"34JRhL156I0": {
+"first_seen": "2026-11-28",
+"topics": [
+"Food"
+]
+},
 "34QkQqrFO5Q": {
 "first_seen": "2026-11-19",
 "topics": [
@@ -2548,6 +2607,10 @@
 "Resorts & shows"
 ]
 },
+"3ZDErUZ9A1E": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "3ZjddEjXiKA": {
 "first_seen": "2026-11-11",
 "topics": []
@@ -2561,6 +2624,14 @@
 "topics": [
 "More sights"
 ]
+},
+"3atUpZbat0k": {
+"first_seen": "2026-11-28",
+"topics": []
+},
+"3cARbMWv-dk": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "3cDAOoIMMqQ": {
 "first_seen": "2026-11-03",
@@ -2657,6 +2728,10 @@
 "Resorts & shows"
 ]
 },
+"3q1sW--xOaA": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "3qKpIgmx3Gs": {
 "first_seen": "2026-11-05",
 "topics": [
@@ -2704,6 +2779,10 @@
 },
 "3v-5OC2FdVc": {
 "first_seen": "2026-11-12",
+"topics": []
+},
+"3wTXNcPWVOA": {
+"first_seen": "2026-11-28",
 "topics": []
 },
 "3wxHelqNlgE": {
@@ -2787,6 +2866,12 @@
 "More sights"
 ]
 },
+"46CqG0PHxJ4": {
+"first_seen": "2026-11-28",
+"topics": [
+"Living there"
+]
+},
 "46GWrnx5cTo": {
 "first_seen": "2026-11-16",
 "topics": [
@@ -2802,7 +2887,8 @@
 "47Iy9S9Z_j8": {
 "first_seen": "2026-11-11",
 "topics": [
-"Festivals"
+"Festivals",
+"History & culture"
 ]
 },
 "47xvsYub_wk": {
@@ -3058,7 +3144,8 @@
 "4YlEk-Geq4o": {
 "first_seen": "2026-11-25",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "4ZOzOUNaku0": {
@@ -3430,6 +3517,10 @@
 "Grand Prix"
 ]
 },
+"545ApFhgN2E": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "5491VGeTtzc": {
 "first_seen": "2026-11-06",
 "topics": [
@@ -3655,6 +3746,10 @@
 "More sights"
 ]
 },
+"5NW87y5S8hc": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "5OCDz7BE1Sc": {
 "first_seen": "2026-11-18",
 "topics": [
@@ -3667,7 +3762,9 @@
 },
 "5PM86cb88X4": {
 "first_seen": "2026-11-25",
-"topics": []
+"topics": [
+"Grand Prix"
+]
 },
 "5QIeROvQtyI": {
 "first_seen": "2026-11-25",
@@ -4009,10 +4106,6 @@
 "first_seen": "2026-11-24",
 "topics": []
 },
-"62gppMz7NaA": {
-"first_seen": "2026-11-13",
-"topics": []
-},
 "62mZ3LZUMNk": {
 "first_seen": "2026-11-08",
 "topics": [
@@ -4197,7 +4290,8 @@
 "6Hv1vdsygus": {
 "first_seen": "2026-11-27",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "6JO9Vjy83Rc": {
@@ -4653,6 +4747,10 @@
 "Festivals"
 ]
 },
+"77rqdRUUcg8": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "78MKC_SyUFU": {
 "first_seen": "2026-11-06",
 "topics": [
@@ -4916,6 +5014,10 @@
 "topics": [
 "Getting there"
 ]
+},
+"7Tvbd-mCy_o": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "7UAwIcuNL-M": {
 "first_seen": "2026-11-25",
@@ -5320,6 +5422,10 @@
 "Festivals"
 ]
 },
+"8I0r79wPMj4": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "8IIGPKqAllM": {
 "first_seen": "2026-11-08",
 "topics": []
@@ -5596,6 +5702,12 @@
 "Resorts & shows"
 ]
 },
+"8uGZMpHwCWs": {
+"first_seen": "2026-11-28",
+"topics": [
+"Living there"
+]
+},
 "8vD9upTCPlg": {
 "first_seen": "2026-11-04",
 "topics": [
@@ -5821,6 +5933,10 @@
 },
 "9FuZkcD02i8": {
 "first_seen": "2026-11-21",
+"topics": []
+},
+"9G5C2alwzw8": {
+"first_seen": "2026-11-28",
 "topics": []
 },
 "9GlTt5evdPQ": {
@@ -6087,6 +6203,10 @@
 "Food"
 ]
 },
+"9kS6GS4GY9Y": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "9kVweQXQPH4": {
 "first_seen": "2026-11-16",
 "topics": [
@@ -6152,6 +6272,10 @@
 "topics": [
 "Getting there"
 ]
+},
+"9xlceG1z8aU": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "9xvU077zWJo": {
 "first_seen": "2026-11-03",
@@ -6638,6 +6762,12 @@
 "first_seen": "2026-11-14",
 "topics": []
 },
+"AtDS0fVoK0A": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
+]
+},
 "AtSH1iGEUQ4": {
 "first_seen": "2026-11-17",
 "topics": [
@@ -6670,7 +6800,9 @@
 },
 "AvqPUSUqE14": {
 "first_seen": "2026-11-18",
-"topics": []
+"topics": [
+"History & culture"
+]
 },
 "AwmVLg7j5vI": {
 "first_seen": "2026-11-16",
@@ -7241,6 +7373,12 @@
 "Living there"
 ]
 },
+"BnGUPuZuDE8": {
+"first_seen": "2026-11-28",
+"topics": [
+"More food"
+]
+},
 "BnXxOSOar3Q": {
 "first_seen": "2026-11-05",
 "topics": [
@@ -7268,6 +7406,10 @@
 "topics": [
 "Festivals"
 ]
+},
+"BrX7xPRFkbs": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "BrZXWerFvjc": {
 "first_seen": "2026-11-25",
@@ -7381,6 +7523,10 @@
 "More food"
 ]
 },
+"C1VPzaDs-do": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "C1WP4Dbnonk": {
 "first_seen": "2026-11-16",
 "topics": [
@@ -7470,6 +7616,12 @@
 "first_seen": "2026-11-16",
 "topics": [
 "Resorts & shows"
+]
+},
+"CAgQGDaHDpM": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
 ]
 },
 "CB2q4V55FLI": {
@@ -7825,7 +7977,8 @@
 "CjyXdNgl3rA": {
 "first_seen": "2026-11-03",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "Ckj1P0lNdfk": {
@@ -7903,6 +8056,12 @@
 "first_seen": "2026-11-08",
 "topics": []
 },
+"CnZhN6Nnz7g": {
+"first_seen": "2026-11-28",
+"topics": [
+"Grand Prix"
+]
+},
 "CpWs6EuruIQ": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -7911,10 +8070,6 @@
 },
 "CpbghHXHwBk": {
 "first_seen": "2026-11-18",
-"topics": []
-},
-"Cq0azHTM-Qs": {
-"first_seen": "2026-11-27",
 "topics": []
 },
 "Cq2KTd86ZS8": {
@@ -8069,6 +8224,12 @@
 "Travel"
 ]
 },
+"D03S-wgm3-g": {
+"first_seen": "2026-11-28",
+"topics": [
+"More food"
+]
+},
 "D1Io1T8iiaU": {
 "first_seen": "2026-11-23",
 "topics": [
@@ -8187,6 +8348,12 @@
 "Travel"
 ]
 },
+"DDPNXGkopI0": {
+"first_seen": "2026-11-28",
+"topics": [
+"Living there"
+]
+},
 "DEITkdnreA0": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -8223,6 +8390,10 @@
 },
 "DJ8JDCITFiw": {
 "first_seen": "2026-11-04",
+"topics": []
+},
+"DJR4RrHxbmk": {
+"first_seen": "2026-11-28",
 "topics": []
 },
 "DJR_bbmU4i8": {
@@ -8895,6 +9066,12 @@
 "Festivals"
 ]
 },
+"EQCNfiIKyH4": {
+"first_seen": "2026-11-28",
+"topics": [
+"Living there"
+]
+},
 "EQk-a5ogBSg": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -9282,6 +9459,10 @@
 "More sights"
 ]
 },
+"F1PLIh5UJEU": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "F1j4D56-HgE": {
 "first_seen": "2026-11-18",
 "topics": [
@@ -9619,10 +9800,6 @@
 "Neighbourhoods"
 ]
 },
-"FVgE2BkP9UM": {
-"first_seen": "2026-11-22",
-"topics": []
-},
 "FW-DbB3DQJs": {
 "first_seen": "2026-11-18",
 "topics": [
@@ -9644,6 +9821,12 @@
 "FWpf5whwFjo": {
 "first_seen": "2026-11-15",
 "topics": []
+},
+"FXd7m6v56Dw": {
+"first_seen": "2026-11-28",
+"topics": [
+"Neighbourhoods"
+]
 },
 "FYOFE_whCkg": {
 "first_seen": "2026-11-18",
@@ -9726,6 +9909,10 @@
 "Living there"
 ]
 },
+"FeZmEFeQ6S0": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "Ffv0p_A-XZ4": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -9760,6 +9947,10 @@
 "topics": [
 "Neighbourhoods"
 ]
+},
+"Fl-XZJJ_UcU": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "Fl4DuXnZxuE": {
 "first_seen": "2026-11-19",
@@ -9892,6 +10083,12 @@
 "History & culture",
 "More sights",
 "Neighbourhoods"
+]
+},
+"FzZwQH6eYS0": {
+"first_seen": "2026-11-28",
+"topics": [
+"More food"
 ]
 },
 "Fzn1fwM0Yuo": {
@@ -10158,12 +10355,22 @@
 "Casinos & hotels"
 ]
 },
+"GSFlAl6BN9k": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "GSSMvMMyNz4": {
 "first_seen": "2026-11-03",
 "topics": [
 "Casinos & hotels",
 "More sights",
 "Resorts & shows"
+]
+},
+"GSiePJ-Wc4U": {
+"first_seen": "2026-11-28",
+"topics": [
+"Neighbourhoods"
 ]
 },
 "GSznrX0YgF8": {
@@ -10255,7 +10462,8 @@
 "Getp4KLZOTY": {
 "first_seen": "2026-11-15",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "GggIGekJddI": {
@@ -10426,6 +10634,10 @@
 "topics": [
 "Festivals"
 ]
+},
+"GvQC7DJZOcc": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "Gw82LxKZrkE": {
 "first_seen": "2026-11-08",
@@ -10612,6 +10824,12 @@
 "HAYegLEhIuQ": {
 "first_seen": "2026-11-15",
 "topics": []
+},
+"HC1aMxmT9CI": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
+]
 },
 "HEOI_c9conA": {
 "first_seen": "2026-11-22",
@@ -11282,6 +11500,12 @@
 "Resorts & shows"
 ]
 },
+"ICVh4MxJNC8": {
+"first_seen": "2026-11-28",
+"topics": [
+"Festivals"
+]
+},
 "IDFzobFgpxk": {
 "first_seen": "2026-11-11",
 "topics": [
@@ -11560,6 +11784,10 @@
 "topics": [
 "Casinos & hotels"
 ]
+},
+"Iil1RoXluvE": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "Il0mLYO0Ojo": {
 "first_seen": "2026-11-03",
@@ -11957,6 +12185,12 @@
 "first_seen": "2026-11-17",
 "topics": []
 },
+"JKL_Pc7OtIE": {
+"first_seen": "2026-11-28",
+"topics": [
+"More food"
+]
+},
 "JM1p1zLIvjI": {
 "first_seen": "2026-11-17",
 "topics": [
@@ -12111,6 +12345,12 @@
 "first_seen": "2026-11-23",
 "topics": []
 },
+"JXkd7hlyyrs": {
+"first_seen": "2026-11-28",
+"topics": [
+"Resorts & shows"
+]
+},
 "JXtTYHtYZIU": {
 "first_seen": "2026-11-06",
 "topics": [
@@ -12260,6 +12500,7 @@
 "JhcW-9yiH4Q": {
 "first_seen": "2026-11-10",
 "topics": [
+"More sights",
 "Neighbourhoods",
 "Travel"
 ]
@@ -12852,6 +13093,10 @@
 "first_seen": "2026-11-12",
 "topics": []
 },
+"Kcp6wn08i-c": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "KdLvMm5CkxQ": {
 "first_seen": "2026-11-26",
 "topics": [
@@ -13143,6 +13388,12 @@
 "Travel"
 ]
 },
+"L7tXVC1mD0U": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
+]
+},
 "L8L3zbkJlKc": {
 "first_seen": "2026-11-16",
 "topics": [
@@ -13154,6 +13405,10 @@
 "topics": [
 "More sights"
 ]
+},
+"L9JAlxGSmVE": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "L9fU0G8yjDA": {
 "first_seen": "2026-11-04",
@@ -13303,7 +13558,8 @@
 "LQ0RoinrRl0": {
 "first_seen": "2026-11-03",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "LQp0TDvKWas": {
@@ -13341,7 +13597,8 @@
 "LTjVZR7JCts": {
 "first_seen": "2026-11-15",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "LTp3iLLo0z0": {
@@ -13404,6 +13661,12 @@
 "LaEsRb9Egcg": {
 "first_seen": "2026-11-08",
 "topics": []
+},
+"LaQ-yDl6u3U": {
+"first_seen": "2026-11-28",
+"topics": [
+"History & culture"
+]
 },
 "LbslhZM8N1A": {
 "first_seen": "2026-11-17",
@@ -13516,14 +13779,16 @@
 "Grand Prix"
 ]
 },
-"LnBh-iZZVLM": {
-"first_seen": "2026-11-25",
-"topics": []
-},
 "LpHflu_GqKs": {
 "first_seen": "2026-11-19",
 "topics": [
 "Living there"
+]
+},
+"LpeVAmlthz0": {
+"first_seen": "2026-11-28",
+"topics": [
+"More food"
 ]
 },
 "LqkVnuyAWVU": {
@@ -13576,7 +13841,8 @@
 "Lu6LlV3ydjE": {
 "first_seen": "2026-11-15",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "LuTJ0zrqjx4": {
@@ -13837,6 +14103,12 @@
 "first_seen": "2026-11-13",
 "topics": []
 },
+"MD3MuoPA9JM": {
+"first_seen": "2026-11-28",
+"topics": [
+"Neighbourhoods"
+]
+},
 "MDOD77hvWao": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -13848,6 +14120,10 @@
 "topics": [
 "Neighbourhoods"
 ]
+},
+"MDVF4W8HcgE": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "ME4lWhtsGQU": {
 "first_seen": "2026-11-03",
@@ -13906,6 +14182,10 @@
 "More sights"
 ]
 },
+"MIOl-lRcW4k": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "MIpGN_dy-8E": {
 "first_seen": "2026-11-19",
 "topics": [
@@ -13954,6 +14234,12 @@
 "first_seen": "2026-11-03",
 "topics": [
 "Festivals"
+]
+},
+"MMaTfSOwCpw": {
+"first_seen": "2026-11-28",
+"topics": [
+"Living there"
 ]
 },
 "MNKjPatl7Kk": {
@@ -14356,6 +14642,10 @@
 "Getting there"
 ]
 },
+"N1tmELd0oSc": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "N2ASKXU4VoA": {
 "first_seen": "2026-11-10",
 "topics": []
@@ -14479,6 +14769,10 @@
 "Festivals"
 ]
 },
+"NCbJQ4FROns": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "NDsdmx-9KYs": {
 "first_seen": "2026-11-12",
 "topics": [
@@ -14522,10 +14816,6 @@
 "Resorts & shows"
 ]
 },
-"NFMkiauQxcA": {
-"first_seen": "2026-11-26",
-"topics": []
-},
 "NFlsWoY39mM": {
 "first_seen": "2026-11-13",
 "topics": []
@@ -14560,6 +14850,12 @@
 "first_seen": "2026-11-20",
 "topics": [
 "Grand Prix"
+]
+},
+"NIkNWKGSluc": {
+"first_seen": "2026-11-28",
+"topics": [
+"Food"
 ]
 },
 "NIov0sfGHkI": {
@@ -14860,6 +15156,12 @@
 "first_seen": "2026-11-17",
 "topics": [
 "More sights"
+]
+},
+"NpQYpI1gaVQ": {
+"first_seen": "2026-11-28",
+"topics": [
+"More food"
 ]
 },
 "NpvlGuuAJ_o": {
@@ -15284,6 +15586,10 @@
 "first_seen": "2026-11-11",
 "topics": []
 },
+"OV7RVkjlMks": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "OV8kD1arP74": {
 "first_seen": "2026-11-20",
 "topics": [
@@ -15432,6 +15738,12 @@
 "first_seen": "2026-11-03",
 "topics": [
 "Festivals"
+]
+},
+"OkGyR0EMdT4": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
 ]
 },
 "OkZ2GqsW2a8": {
@@ -15814,6 +16126,12 @@
 "Grand Prix"
 ]
 },
+"PMRG7NWRnEE": {
+"first_seen": "2026-11-28",
+"topics": [
+"Resorts & shows"
+]
+},
 "PPESCcI-PpQ": {
 "first_seen": "2026-11-19",
 "topics": [
@@ -16061,6 +16379,10 @@
 "Resorts & shows"
 ]
 },
+"PgDJg7Sw7Zo": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "PgG8kI7bJPY": {
 "first_seen": "2026-11-19",
 "topics": [
@@ -16075,10 +16397,6 @@
 },
 "Ph1Xqp1ymFY": {
 "first_seen": "2026-11-15",
-"topics": []
-},
-"Phiw5WAX9Wk": {
-"first_seen": "2026-11-26",
 "topics": []
 },
 "PhvDf3vq0Kc": {
@@ -16153,6 +16471,10 @@
 "Resorts & shows",
 "Travel"
 ]
+},
+"Pphim5XceWw": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "Pqm7TwZh7cA": {
 "first_seen": "2026-11-03",
@@ -16494,6 +16816,10 @@
 "Festivals"
 ]
 },
+"QQJtP25CgJQ": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "QR6QwknORj8": {
 "first_seen": "2026-11-12",
 "topics": [
@@ -16807,7 +17133,8 @@
 "Qyr76Z6t8q0": {
 "first_seen": "2026-11-03",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "QyrrIsfRKZI": {
@@ -17095,6 +17422,12 @@
 "Festivals"
 ]
 },
+"RYklMeua0iU": {
+"first_seen": "2026-11-28",
+"topics": [
+"History & culture"
+]
+},
 "RZNNoSs-new": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -17241,6 +17574,10 @@
 "Grand Prix"
 ]
 },
+"RjtONBTFguk": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "RjwFO2HOtec": {
 "first_seen": "2026-11-18",
 "topics": [
@@ -17267,6 +17604,12 @@
 "first_seen": "2026-11-05",
 "topics": [
 "History & culture"
+]
+},
+"RlbgYJvYG50": {
+"first_seen": "2026-11-28",
+"topics": [
+"Getting there"
 ]
 },
 "RmDWK4bNqVs": {
@@ -17559,6 +17902,10 @@
 "Travel"
 ]
 },
+"SGy1piWyMxU": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "SHQMfdTZn1U": {
 "first_seen": "2026-11-26",
 "topics": []
@@ -17572,6 +17919,12 @@
 "SIvfBmCIDzQ": {
 "first_seen": "2026-11-21",
 "topics": []
+},
+"SJYOkYLBnC8": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
+]
 },
 "SJ_KQ8P35Ls": {
 "first_seen": "2026-11-17",
@@ -17623,6 +17976,12 @@
 "first_seen": "2026-11-06",
 "topics": [
 "Festivals"
+]
+},
+"SNc-wt9-U4M": {
+"first_seen": "2026-11-28",
+"topics": [
+"More food"
 ]
 },
 "SNyklrclfC8": {
@@ -17782,6 +18141,12 @@
 "first_seen": "2026-11-17",
 "topics": [
 "Getting there"
+]
+},
+"ScSHZHl2G2A": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
 ]
 },
 "ScSNyZtlkQc": {
@@ -18347,6 +18712,12 @@
 "Travel"
 ]
 },
+"TW5_JbFpJjs": {
+"first_seen": "2026-11-28",
+"topics": [
+"Resorts & shows"
+]
+},
 "TWB01CzDnM8": {
 "first_seen": "2026-11-23",
 "topics": [
@@ -18390,6 +18761,10 @@
 "topics": [
 "Neighbourhoods"
 ]
+},
+"T_fXJTohnBU": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "T_jSftX0xxw": {
 "first_seen": "2026-11-07",
@@ -18487,6 +18862,12 @@
 "History & culture"
 ]
 },
+"Ti9TCjdrJwY": {
+"first_seen": "2026-11-28",
+"topics": [
+"History & culture"
+]
+},
 "TirZvj2ZoN0": {
 "first_seen": "2026-11-15",
 "topics": []
@@ -18525,6 +18906,12 @@
 "More sights",
 "Neighbourhoods",
 "Travel"
+]
+},
+"Tja7whRirSE": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
 ]
 },
 "TjoYHS-5HY4": {
@@ -18567,6 +18954,10 @@
 },
 "TnyGP1ubwvQ": {
 "first_seen": "2026-11-05",
+"topics": []
+},
+"TojJ8A078Vc": {
+"first_seen": "2026-11-28",
 "topics": []
 },
 "Tpt4JxVobCw": {
@@ -18672,6 +19063,12 @@
 "first_seen": "2026-11-20",
 "topics": []
 },
+"U2dkLT4AfD4": {
+"first_seen": "2026-11-28",
+"topics": [
+"More food"
+]
+},
 "U2qR2njfYxA": {
 "first_seen": "2026-11-06",
 "topics": [
@@ -18751,6 +19148,10 @@
 "topics": [
 "Festivals"
 ]
+},
+"U8hHX2RWu74": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "U9350kgDhn4": {
 "first_seen": "2026-11-06",
@@ -18885,6 +19286,10 @@
 "topics": [
 "More sights"
 ]
+},
+"ULbv1lRDt1o": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "ULczT4pbN0g": {
 "first_seen": "2026-11-03",
@@ -19162,6 +19567,10 @@
 "More food",
 "More sights"
 ]
+},
+"Ur5-QTrCDCo": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "Ur6sX_Qfl6I": {
 "first_seen": "2026-11-04",
@@ -19827,7 +20236,8 @@
 "VtIIqf5oi7A": {
 "first_seen": "2026-11-27",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "VvVCcKn67OE": {
@@ -19854,7 +20264,9 @@
 },
 "VzJvskz0_gI": {
 "first_seen": "2026-11-16",
-"topics": []
+"topics": [
+"Resorts & shows"
+]
 },
 "VzYktWf-sZU": {
 "first_seen": "2026-11-03",
@@ -20315,6 +20727,12 @@
 "Resorts & shows"
 ]
 },
+"WhhwoIcKcoc": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
+]
+},
 "Wi8EIUhtDb0": {
 "first_seen": "2026-11-19",
 "topics": [
@@ -20350,6 +20768,12 @@
 "first_seen": "2026-11-06",
 "topics": [
 "Festivals"
+]
+},
+"WnH_4yb92ls": {
+"first_seen": "2026-11-28",
+"topics": [
+"Living there"
 ]
 },
 "WnQSvjdlWB4": {
@@ -20434,6 +20858,10 @@
 "More sights"
 ]
 },
+"WvytTfmyrrU": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "WxOL-K1CQQU": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -20462,11 +20890,21 @@
 "More food"
 ]
 },
+"X-MDNZ6Yq9o": {
+"first_seen": "2026-11-28",
+"topics": [
+"Festivals"
+]
+},
 "X0W2T8MsBpQ": {
 "first_seen": "2026-11-06",
 "topics": [
 "Food"
 ]
+},
+"X0dpeyKeg8k": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "X1W1OfjfLNk": {
 "first_seen": "2026-11-05",
@@ -20489,6 +20927,12 @@
 "X6I9HQ_DPx8": {
 "first_seen": "2026-11-23",
 "topics": []
+},
+"X6cScxOiPxY": {
+"first_seen": "2026-11-28",
+"topics": [
+"Getting there"
+]
 },
 "X7brE9ACr4k": {
 "first_seen": "2026-11-15",
@@ -20708,7 +21152,8 @@
 "XS7gvcum1wo": {
 "first_seen": "2026-11-25",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "XSFhW-f8VSc": {
@@ -21085,6 +21530,10 @@
 "topics": [
 "Getting there"
 ]
+},
+"Y6ODLyq3uI4": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "Y6iDlU5yhBM": {
 "first_seen": "2026-11-03",
@@ -21502,6 +21951,10 @@
 "Festivals"
 ]
 },
+"YpuPeF6h3LY": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "Yqjg8O5u9Is": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -21518,6 +21971,12 @@
 "first_seen": "2026-11-17",
 "topics": [
 "More sights"
+]
+},
+"YrSgcuBEv_0": {
+"first_seen": "2026-11-28",
+"topics": [
+"Resorts & shows"
 ]
 },
 "Ys8yHgoyyUU": {
@@ -21560,6 +22019,7 @@
 "More food",
 "More sights",
 "Neighbourhoods",
+"Resorts & shows",
 "Travel"
 ]
 },
@@ -21625,6 +22085,10 @@
 "topics": [
 "Festivals"
 ]
+},
+"Z22pA0qP5cs": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "Z2REbUJjKFM": {
 "first_seen": "2026-11-12",
@@ -21836,6 +22300,10 @@
 },
 "ZHe_FwTgWyM": {
 "first_seen": "2026-11-06",
+"topics": []
+},
+"ZIVtLwtEVj8": {
+"first_seen": "2026-11-28",
 "topics": []
 },
 "ZIlP-Tg6XdQ": {
@@ -22091,6 +22559,12 @@
 "More food"
 ]
 },
+"ZkBcMvpVsS4": {
+"first_seen": "2026-11-28",
+"topics": [
+"Neighbourhoods"
+]
+},
 "ZlP2Z6bdOwo": {
 "first_seen": "2026-11-20",
 "topics": [
@@ -22230,6 +22704,10 @@
 "Getting there",
 "Neighbourhoods"
 ]
+},
+"Zwi0EUyseyA": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "ZwjgOn4pYN4": {
 "first_seen": "2026-11-03",
@@ -22561,6 +23039,10 @@
 "More sights"
 ]
 },
+"_QRdqIFEli8": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "_QTVVMurCNU": {
 "first_seen": "2026-11-10",
 "topics": [
@@ -22627,6 +23109,10 @@
 },
 "_YB1JrBfY6Y": {
 "first_seen": "2026-11-27",
+"topics": []
+},
+"_YIOyUy3Rbw": {
+"first_seen": "2026-11-28",
 "topics": []
 },
 "_Z3vIElqOhQ": {
@@ -22767,7 +23253,8 @@
 "_hrIXKq1UFE": {
 "first_seen": "2026-11-15",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "_jS-KL9d5t8": {
@@ -23405,6 +23892,10 @@
 "History & culture"
 ]
 },
+"agaB9G81UvM": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "agqJKwsxxm0": {
 "first_seen": "2026-11-22",
 "topics": []
@@ -23525,6 +24016,10 @@
 "Living there"
 ]
 },
+"apb10-0dnVg": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "aqZei4Ukp6c": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -23545,6 +24040,12 @@
 "first_seen": "2026-11-03",
 "topics": [
 "History & culture"
+]
+},
+"ar9qK0TRc6E": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
 ]
 },
 "as5BJ3Sbeg4": {
@@ -23680,6 +24181,10 @@
 "Festivals"
 ]
 },
+"b2RY2j2Osz8": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "b315Abhp8m4": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -23761,6 +24266,12 @@
 "bCJtaU2jPgc": {
 "first_seen": "2026-11-04",
 "topics": []
+},
+"bCX41UCOEug": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
+]
 },
 "bCplzxkr3-0": {
 "first_seen": "2026-11-24",
@@ -23968,6 +24479,12 @@
 "Getting there"
 ]
 },
+"bWGrnmJqI8Y": {
+"first_seen": "2026-11-28",
+"topics": [
+"History & culture"
+]
+},
 "bWwDCbFpM5E": {
 "first_seen": "2026-11-13",
 "topics": []
@@ -24000,6 +24517,10 @@
 "More food"
 ]
 },
+"bcDt3Za6INg": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "bdLCpMIg-jk": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -24014,6 +24535,12 @@
 "bgxxfDeuF40": {
 "first_seen": "2026-11-16",
 "topics": []
+},
+"bhTEsS5r5bI": {
+"first_seen": "2026-11-28",
+"topics": [
+"Travel"
+]
 },
 "bhtQvjxkmhs": {
 "first_seen": "2026-11-18",
@@ -24333,6 +24860,12 @@
 "Getting there"
 ]
 },
+"cC2lxh0Aa-w": {
+"first_seen": "2026-11-28",
+"topics": [
+"History & culture"
+]
+},
 "cCxV0OB5tqk": {
 "first_seen": "2026-11-27",
 "topics": [
@@ -24466,7 +24999,8 @@
 "cRa0320_Dek": {
 "first_seen": "2026-11-15",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "cSuTnQfoC5w": {
@@ -24534,6 +25068,10 @@
 "topics": [
 "Resorts & shows"
 ]
+},
+"c_wUnm76vlI": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "ca0cu367xpc": {
 "first_seen": "2026-11-08",
@@ -24790,7 +25328,8 @@
 "cyGKfPsCUC0": {
 "first_seen": "2026-11-04",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "cyVN72eFq1I": {
@@ -24808,6 +25347,12 @@
 "d0BxPLvet8s": {
 "first_seen": "2026-11-23",
 "topics": []
+},
+"d0GaO0ZDpI0": {
+"first_seen": "2026-11-28",
+"topics": [
+"Neighbourhoods"
+]
 },
 "d0Ge8xhFb5E": {
 "first_seen": "2026-11-06",
@@ -25205,6 +25750,10 @@
 "Festivals"
 ]
 },
+"dhKwUhg7g5I": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "di-XRYcl7b4": {
 "first_seen": "2026-11-17",
 "topics": [
@@ -25578,6 +26127,12 @@
 "Food"
 ]
 },
+"eH4a89qObmQ": {
+"first_seen": "2026-11-28",
+"topics": [
+"Casinos & hotels"
+]
+},
 "eHEH0gXpFg4": {
 "first_seen": "2026-11-16",
 "topics": [
@@ -25870,6 +26425,12 @@
 "first_seen": "2026-11-08",
 "topics": [
 "Festivals"
+]
+},
+"ekYgJ5i2ao4": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
 ]
 },
 "ekb2kDO4YD8": {
@@ -26355,6 +26916,12 @@
 "first_seen": "2026-11-07",
 "topics": []
 },
+"ffrUoCtbNDc": {
+"first_seen": "2026-11-28",
+"topics": [
+"History & culture"
+]
+},
 "fgm-aR4PczM": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -26414,7 +26981,8 @@
 "flHsjWxDOdA": {
 "first_seen": "2026-11-05",
 "topics": [
-"Food"
+"Food",
+"More food"
 ]
 },
 "flPPZu7b_NA": {
@@ -26541,6 +27109,12 @@
 "first_seen": "2026-11-22",
 "topics": [
 "Grand Prix"
+]
+},
+"g3TuuGKQneY": {
+"first_seen": "2026-11-28",
+"topics": [
+"More food"
 ]
 },
 "g497EOkt0bo": {
@@ -26766,6 +27340,12 @@
 "first_seen": "2026-11-17",
 "topics": [
 "Getting there"
+]
+},
+"gS-JYIE0kqA": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
 ]
 },
 "gS3J3Xt2TCo": {
@@ -27135,6 +27715,12 @@
 "Neighbourhoods"
 ]
 },
+"h0I6P2CObYk": {
+"first_seen": "2026-11-28",
+"topics": [
+"History & culture"
+]
+},
 "h1LQaBbf-Xg": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -27168,6 +27754,20 @@
 "h4rHLugIPIk": {
 "first_seen": "2026-11-24",
 "topics": []
+},
+"h5K1ZftU4JM": {
+"first_seen": "2026-11-28",
+"topics": []
+},
+"h5dDKZTL2P8": {
+"first_seen": "2026-11-28",
+"topics": []
+},
+"h6AGGSyVBgE": {
+"first_seen": "2026-11-28",
+"topics": [
+"Resorts & shows"
+]
 },
 "h6JGxpj3SSY": {
 "first_seen": "2026-11-05",
@@ -27423,7 +28023,8 @@
 "first_seen": "2026-11-03",
 "topics": [
 "History & culture",
-"Neighbourhoods"
+"Neighbourhoods",
+"Travel"
 ]
 },
 "haOy1m3_dgs": {
@@ -27664,6 +28265,7 @@
 "hsHQZRJu2DA": {
 "first_seen": "2026-11-03",
 "topics": [
+"More food",
 "Neighbourhoods"
 ]
 },
@@ -27916,10 +28518,6 @@
 "first_seen": "2026-11-15",
 "topics": []
 },
-"iJr08wrUNKY": {
-"first_seen": "2026-11-26",
-"topics": []
-},
 "iL3tkKo8DzA": {
 "first_seen": "2026-11-08",
 "topics": [
@@ -28128,6 +28726,10 @@
 "More sights"
 ]
 },
+"iZwxz2EhNkA": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "i_-MS7C0ztU": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -28264,10 +28866,6 @@
 "Travel"
 ]
 },
-"ikZWlEq9hWk": {
-"first_seen": "2026-11-26",
-"topics": []
-},
 "ilAde8qHnTM": {
 "first_seen": "2026-11-05",
 "topics": [
@@ -28292,7 +28890,9 @@
 },
 "inU6trDcNZA": {
 "first_seen": "2026-11-17",
-"topics": []
+"topics": [
+"Resorts & shows"
+]
 },
 "inZJCnKpN5g": {
 "first_seen": "2026-11-24",
@@ -28308,6 +28908,12 @@
 "first_seen": "2026-11-19",
 "topics": [
 "More sights"
+]
+},
+"ipt4ycUbJS8": {
+"first_seen": "2026-11-28",
+"topics": [
+"Grand Prix"
 ]
 },
 "irvWny4c48Q": {
@@ -28394,8 +29000,18 @@
 "More sights"
 ]
 },
+"iyhljqnTJHM": {
+"first_seen": "2026-11-28",
+"topics": [
+"More food"
+]
+},
 "iynRCu84bwk": {
 "first_seen": "2026-11-15",
+"topics": []
+},
+"iz09iJ8Z9gA": {
+"first_seen": "2026-11-28",
 "topics": []
 },
 "iz5xecLvYtA": {
@@ -28778,7 +29394,8 @@
 "jRGL1guCzvE": {
 "first_seen": "2026-11-22",
 "topics": [
-"History & culture"
+"History & culture",
+"More sights"
 ]
 },
 "jRM95Zv6Qvo": {
@@ -29189,10 +29806,6 @@
 "History & culture"
 ]
 },
-"k6dj9gwzdOw": {
-"first_seen": "2026-11-20",
-"topics": []
-},
 "k7OboRObggc": {
 "first_seen": "2026-11-19",
 "topics": [
@@ -29208,7 +29821,8 @@
 "k8K9dZzsABQ": {
 "first_seen": "2026-11-15",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "k8hX3hhZkuk": {
@@ -29454,6 +30068,10 @@
 "Festivals",
 "Food"
 ]
+},
+"kZBO6AOI5w8": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "kZZlPACHcFY": {
 "first_seen": "2026-11-12",
@@ -29949,10 +30567,6 @@
 "first_seen": "2026-11-10",
 "topics": []
 },
-"lRZieJ6HWxA": {
-"first_seen": "2026-11-27",
-"topics": []
-},
 "lRi3xdR8V1c": {
 "first_seen": "2026-11-25",
 "topics": []
@@ -30257,6 +30871,10 @@
 "first_seen": "2026-11-17",
 "topics": []
 },
+"lwo70Pi_n_g": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "lxPExZlMgPs": {
 "first_seen": "2026-11-18",
 "topics": [
@@ -30336,6 +30954,12 @@
 "Travel"
 ]
 },
+"m3yriFvbEcw": {
+"first_seen": "2026-11-28",
+"topics": [
+"Casinos & hotels"
+]
+},
 "m49Tv1FNSeQ": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -30411,7 +31035,8 @@
 "first_seen": "2026-11-03",
 "topics": [
 "Food",
-"More food"
+"More food",
+"Travel"
 ]
 },
 "mCwsjEp3hJc": {
@@ -30433,6 +31058,10 @@
 "topics": [
 "More sights"
 ]
+},
+"mEQZT9R7Auc": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "mEX6SjEsBTA": {
 "first_seen": "2026-11-03",
@@ -30747,6 +31376,10 @@
 "More food"
 ]
 },
+"mfdmjx7AnHE": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "mhjTksBC-98": {
 "first_seen": "2026-11-11",
 "topics": [
@@ -30963,6 +31596,10 @@
 "History & culture"
 ]
 },
+"n6OIEdsxK9Y": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "n6hZYOtyPvQ": {
 "first_seen": "2026-11-18",
 "topics": [
@@ -31009,9 +31646,19 @@
 "Festivals"
 ]
 },
+"nAOkMxrMM3Q": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "nAjv7rcYXf0": {
 "first_seen": "2026-11-14",
 "topics": []
+},
+"nAn9rP9zIZo": {
+"first_seen": "2026-11-28",
+"topics": [
+"Food"
+]
 },
 "nBdLTvkhfVo": {
 "first_seen": "2026-11-03",
@@ -31039,6 +31686,14 @@
 },
 "nEROr6Evezc": {
 "first_seen": "2026-11-23",
+"topics": []
+},
+"nFF1gyx1QbY": {
+"first_seen": "2026-11-28",
+"topics": []
+},
+"nFV0fw9EgE8": {
+"first_seen": "2026-11-28",
 "topics": []
 },
 "nGMkcrt3peY": {
@@ -31156,6 +31811,7 @@
 "nRXoW_HYG-E": {
 "first_seen": "2026-11-18",
 "topics": [
+"Casinos & hotels",
 "More sights",
 "Travel"
 ]
@@ -31304,7 +31960,9 @@
 },
 "ne1Hf30OUuk": {
 "first_seen": "2026-11-11",
-"topics": []
+"topics": [
+"Casinos & hotels"
+]
 },
 "ne7VMFzwCP0": {
 "first_seen": "2026-11-22",
@@ -31382,6 +32040,10 @@
 "Festivals"
 ]
 },
+"nlhO-cYm8dI": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "nlwxO0czaRQ": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -31451,7 +32113,8 @@
 "nywVDdtUe5w": {
 "first_seen": "2026-11-03",
 "topics": [
-"History & culture"
+"History & culture",
+"More sights"
 ]
 },
 "nzmFwZF6t2k": {
@@ -31746,6 +32409,12 @@
 "Festivals"
 ]
 },
+"oW_GH6dTTtc": {
+"first_seen": "2026-11-28",
+"topics": [
+"Getting there"
+]
+},
 "oWl0clc8slc": {
 "first_seen": "2026-11-18",
 "topics": [
@@ -31767,6 +32436,10 @@
 "topics": [
 "Festivals"
 ]
+},
+"oYudinoFBXk": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "oZ29MIt6BTk": {
 "first_seen": "2026-11-04",
@@ -32064,7 +32737,8 @@
 "ozYmkW4RWYA": {
 "first_seen": "2026-11-05",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "p0IobOFMgZc": {
@@ -32128,12 +32802,6 @@
 "first_seen": "2026-11-16",
 "topics": []
 },
-"p6TDmWhOnok": {
-"first_seen": "2026-11-27",
-"topics": [
-"Getting there"
-]
-},
 "p7sZ6JASgSs": {
 "first_seen": "2026-11-10",
 "topics": []
@@ -32156,6 +32824,12 @@
 "topics": [
 "Getting there",
 "Travel"
+]
+},
+"pCfU1hRmRAI": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
 ]
 },
 "pDNe5qHakjg": {
@@ -32416,6 +33090,10 @@
 "first_seen": "2026-11-07",
 "topics": []
 },
+"pi54Xuk03KI": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "piQlOTTt1Y8": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -32503,10 +33181,6 @@
 "More sights"
 ]
 },
-"pu7YQ8vPDPE": {
-"first_seen": "2026-11-26",
-"topics": []
-},
 "puajwrOiHMo": {
 "first_seen": "2026-11-05",
 "topics": [
@@ -32536,6 +33210,7 @@
 "pwKzerEfVc4": {
 "first_seen": "2026-11-17",
 "topics": [
+"Neighbourhoods",
 "Resorts & shows"
 ]
 },
@@ -32548,7 +33223,8 @@
 "pwZhhOK9z2k": {
 "first_seen": "2026-11-04",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "pwjbHZjKZM4": {
@@ -33103,7 +33779,8 @@
 "qpKht6YePic": {
 "first_seen": "2026-11-27",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "qpTZJT_eJ-s": {
@@ -33465,6 +34142,7 @@
 "rPIBbLluRx8": {
 "first_seen": "2026-11-19",
 "topics": [
+"Casinos & hotels",
 "Resorts & shows"
 ]
 },
@@ -34090,6 +34768,7 @@
 "sZUrpHodoBU": {
 "first_seen": "2026-11-03",
 "topics": [
+"More sights",
 "Travel"
 ]
 },
@@ -34127,6 +34806,10 @@
 "topics": [
 "More food"
 ]
+},
+"seiCsNIksBg": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "sf78mCdn3-s": {
 "first_seen": "2026-11-07",
@@ -34308,6 +34991,12 @@
 "History & culture"
 ]
 },
+"t448sJ_Lrx8": {
+"first_seen": "2026-11-28",
+"topics": [
+"History & culture"
+]
+},
 "t53Z_2ZAxJs": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -34377,6 +35066,10 @@
 "topics": [
 "More sights"
 ]
+},
+"tAIlwkt7irM": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "tAJ0mRyBVv0": {
 "first_seen": "2026-11-03",
@@ -34500,6 +35193,10 @@
 "first_seen": "2026-11-04",
 "topics": []
 },
+"tSmQj439Q_U": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "tSoULoKicT0": {
 "first_seen": "2026-11-17",
 "topics": [
@@ -34516,6 +35213,12 @@
 "first_seen": "2026-11-03",
 "topics": [
 "Neighbourhoods"
+]
+},
+"tTkeNfVLmO4": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
 ]
 },
 "tUOdeHfaYDc": {
@@ -34583,6 +35286,10 @@
 },
 "tZ159CvtOJc": {
 "first_seen": "2026-11-15",
+"topics": []
+},
+"tZSVENaDSbU": {
+"first_seen": "2026-11-28",
 "topics": []
 },
 "tZa3F7PWUsk": {
@@ -34938,10 +35645,6 @@
 "topics": [
 "More sights"
 ]
-},
-"u6QdK3uiXOk": {
-"first_seen": "2026-11-27",
-"topics": []
 },
 "u7VGG_Nqv2E": {
 "first_seen": "2026-11-16",
@@ -35600,6 +36303,10 @@
 "Food"
 ]
 },
+"v1Kd3gajMs4": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "v2A3CSlmZT8": {
 "first_seen": "2026-11-17",
 "topics": [
@@ -35626,6 +36333,12 @@
 "first_seen": "2026-11-18",
 "topics": [
 "Casinos & hotels"
+]
+},
+"v3JljjQVRk0": {
+"first_seen": "2026-11-28",
+"topics": [
+"Festivals"
 ]
 },
 "v3LhQfDwEw0": {
@@ -35787,6 +36500,10 @@
 "Living there"
 ]
 },
+"vGohFYw9yaA": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "vHN7cEHQe_4": {
 "first_seen": "2026-11-05",
 "topics": [
@@ -35846,6 +36563,12 @@
 "Food"
 ]
 },
+"vST9sejnBDQ": {
+"first_seen": "2026-11-28",
+"topics": [
+"History & culture"
+]
+},
 "vSZy0eu8nBs": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -35862,6 +36585,10 @@
 "Resorts & shows"
 ]
 },
+"vTI4AH0q6iQ": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "vTuWQ44IpQE": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -35873,6 +36600,10 @@
 "topics": [
 "Festivals"
 ]
+},
+"vU7TxLo-OKQ": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "vUuxwBmhz10": {
 "first_seen": "2026-11-06",
@@ -36168,6 +36899,16 @@
 "History & culture"
 ]
 },
+"vxQigkEQ3HY": {
+"first_seen": "2026-11-28",
+"topics": []
+},
+"vybmBoVtJPo": {
+"first_seen": "2026-11-28",
+"topics": [
+"Living there"
+]
+},
 "vycn7TPjEdI": {
 "first_seen": "2026-11-03",
 "topics": [
@@ -36179,6 +36920,10 @@
 "topics": [
 "Neighbourhoods"
 ]
+},
+"w-edUBLWbyM": {
+"first_seen": "2026-11-28",
+"topics": []
 },
 "w0rX-bPuARc": {
 "first_seen": "2026-11-16",
@@ -36299,6 +37044,16 @@
 "Travel"
 ]
 },
+"wARkBsI1w90": {
+"first_seen": "2026-11-28",
+"topics": [
+"History & culture"
+]
+},
+"wAVzOylZ50g": {
+"first_seen": "2026-11-28",
+"topics": []
+},
 "wB0VDlVzWvE": {
 "first_seen": "2026-11-19",
 "topics": [
@@ -36362,6 +37117,10 @@
 },
 "wG1FyRN-TUw": {
 "first_seen": "2026-11-17",
+"topics": []
+},
+"wGgRxhThgio": {
+"first_seen": "2026-11-28",
 "topics": []
 },
 "wHXEXBw56xE": {
@@ -36480,6 +37239,7 @@
 "first_seen": "2026-11-03",
 "topics": [
 "Food",
+"More sights",
 "Neighbourhoods"
 ]
 },
@@ -36761,12 +37521,6 @@
 "Casinos & hotels"
 ]
 },
-"wu8qyWHKF9E": {
-"first_seen": "2026-11-05",
-"topics": [
-"Grand Prix"
-]
-},
 "wvMaQqlzB8c": {
 "first_seen": "2026-11-19",
 "topics": [
@@ -36868,7 +37622,8 @@
 "x7MuJp-Fjho": {
 "first_seen": "2026-11-19",
 "topics": [
-"More food"
+"More food",
+"Neighbourhoods"
 ]
 },
 "x7ikDiCEHb8": {
@@ -37010,7 +37765,9 @@
 },
 "xKBE19vKBGk": {
 "first_seen": "2026-11-25",
-"topics": []
+"topics": [
+"More sights"
+]
 },
 "xKomdEieH9s": {
 "first_seen": "2026-11-06",
@@ -37390,10 +38147,6 @@
 "Festivals"
 ]
 },
-"y-U601TRcJM": {
-"first_seen": "2026-11-20",
-"topics": []
-},
 "y-cI7mIKETc": {
 "first_seen": "2026-11-05",
 "topics": [
@@ -37486,6 +38239,7 @@
 "y5YdFC1sd-A": {
 "first_seen": "2026-11-19",
 "topics": [
+"Casinos & hotels",
 "Resorts & shows"
 ]
 },
@@ -37584,6 +38338,12 @@
 "first_seen": "2026-11-26",
 "topics": [
 "History & culture"
+]
+},
+"yEoT9D-xuKA": {
+"first_seen": "2026-11-28",
+"topics": [
+"Getting there"
 ]
 },
 "yFDPUgCLHTE": {
@@ -37763,6 +38523,12 @@
 "first_seen": "2026-11-05",
 "topics": [
 "Food"
+]
+},
+"yWr0wqMIeEI": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
 ]
 },
 "yX6DY3MuxWo": {
@@ -37970,10 +38736,6 @@
 "first_seen": "2026-11-04",
 "topics": []
 },
-"yoh1Y-6caN0": {
-"first_seen": "2026-11-23",
-"topics": []
-},
 "ypEYl73yZ1s": {
 "first_seen": "2026-11-06",
 "topics": [
@@ -38035,7 +38797,9 @@
 },
 "yxyyojmKj-o": {
 "first_seen": "2026-11-27",
-"topics": []
+"topics": [
+"History & culture"
+]
 },
 "yyTBM88lgEM": {
 "first_seen": "2026-11-18",
@@ -38162,6 +38926,12 @@
 "first_seen": "2026-11-20",
 "topics": []
 },
+"z9ClvD6he0M": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
+]
+},
 "zAPxYsLgsfA": {
 "first_seen": "2026-11-18",
 "topics": []
@@ -38177,6 +38947,12 @@
 "first_seen": "2026-11-03",
 "topics": [
 "Festivals"
+]
+},
+"zCi3dV1HDWg": {
+"first_seen": "2026-11-28",
+"topics": [
+"More sights"
 ]
 },
 "zD3d2TDmStM": {
@@ -38206,7 +38982,8 @@
 "zFL6FrUOgVc": {
 "first_seen": "2026-11-27",
 "topics": [
-"Festivals"
+"Festivals",
+"Food"
 ]
 },
 "zG22qQydPVQ": {
