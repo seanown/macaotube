@@ -465,8 +465,13 @@ if (PAGE.view === 'list' || PAGE.view === 'later') {
   renderBar();
   syncNewWeek();
   $('more').hidden = false;
-  fetch('/videos.json?v=' + PAGE.built).then(r => r.json()).then(d => {
-    DATA = d;
+  const catalog = fetch('/videos.json?v=' + PAGE.built).then(r => r.json());
+  const extras = PAGE.view === 'later'
+    ? fetch('/new-this-week.json?v=' + PAGE.built).then(r => r.ok ? r.json() : []).catch(() => [])
+    : Promise.resolve([]);
+  Promise.all([catalog, extras]).then(([d, extra]) => {
+    const seen = new Set(d.map(v => v.id));
+    DATA = d.concat((extra || []).filter(v => !seen.has(v.id)));
     // The server already rendered the first page of the default view; only redraw when needed.
     if (PAGE.view === 'later' || !isDefault()) update();
     else { const r = rows(); $('more').hidden = shown >= r.length; }
