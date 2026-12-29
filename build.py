@@ -7,7 +7,7 @@ filters, search and "Show more".
 Output
   site/index.html, site/videos/, site/shorts/, site/official/, site/creators/,
   site/topics/ (directory) and site/topics/<slug>/, site/about/, site/later/,
-  site/404.html, site/videos.json, site/sitemap.xml, site/robots.txt, site/urls.txt
+  site/404.html, site/videos.json, site/new-this-week.json, site/sitemap.xml, site/robots.txt, site/urls.txt
   plus everything in static/ (icons, preview image, logo, IndexNow key).
 """
 import datetime as dt, html, json, os, shutil
@@ -347,6 +347,10 @@ if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 shutil.copytree(os.path.join(HERE, 'static'), OUT)
 json.dump(DATA, open(os.path.join(OUT, 'videos.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# Homepage-only New this week rows stay out of ranked/videos.json, but Watch later still needs them.
+RANKED_IDS = {v['id'] for v in DATA}
+json.dump([v for v in NEW_THIS_WEEK if v['id'] not in RANKED_IDS],
+          open(os.path.join(OUT, 'new-this-week.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 urls = []
 
 # section pages: home, videos, shorts, official, creators
