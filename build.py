@@ -101,6 +101,46 @@ def new_this_week(n=NEW_THIS_WEEK_N):
     return pool[:n]
 
 
+def watch_later_extras():
+    """Homepage-only rows Watch later may need after they leave the six picks.
+
+    Official uploads skip the 300-view floor for 30 days here so a saved ID
+    stays resolvable while YouTube data is still considered fresh. These rows
+    are never written back to ranked or videos.json.
+    """
+    creators = json.load(open(os.path.join(HERE, 'data', 'videos.json')))
+    official = json.load(open(os.path.join(HERE, 'data', 'official.json')))
+    now = dt.datetime.now(timezone.utc)
+    ranked = {v['id'] for v in DATA}
+    seen, out = set(), []
+    for raw in official + creators:
+        v = dict(raw)
+        if v['id'] in seen or v['id'] in ranked:
+            continue
+        seen.add(v['id'])
+        v.setdefault('lang', 'English')
+        v.setdefault('official', False)
+        t = v['title']
+        recent_official = bool(v['official']) and days_since(v['published']) <= 30
+        if v['official']:
+            if OFF_TOPIC.search(t + ' ' + v.get('desc', '')[:120]) and not GP.search(t):
+                continue
+            if v['views'] < 300 and not recent_official:
+                continue
+            if str(v.get('channel', '')).startswith('DSCD') and classify_topic(t) not in CULTURE:
+                continue
+        else:
+            if not IN_TITLE.search(t):
+                continue
+            if SPAM.search(t):
+                continue
+        fetched = dt.datetime.fromisoformat(v.get('fetched') or now.date().isoformat()).replace(tzinfo=timezone.utc)
+        if (now - fetched).days > 30:
+            continue
+        out.append(listing_record(v))
+    return out
+
+
 NEW_THIS_WEEK = new_this_week()
 NEW_THIS_WEEK_IDS = {v['id'] for v in NEW_THIS_WEEK}
 
@@ -352,9 +392,9 @@ if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 shutil.copytree(os.path.join(HERE, 'static'), OUT)
 json.dump(DATA, open(os.path.join(OUT, 'videos.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-# Homepage-only New this week rows stay out of ranked/videos.json, but Watch later still needs them.
-RANKED_IDS = {v['id'] for v in DATA}
-json.dump([v for v in NEW_THIS_WEEK if v['id'] not in RANKED_IDS],
+# Homepage-only rows stay out of ranked/videos.json, but Watch later still needs them
+# even after a video leaves the six homepage picks.
+json.dump(watch_later_extras(),
           open(os.path.join(OUT, 'new-this-week.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 urls = []
 
@@ -478,10 +518,9 @@ def event_card(e):
              else '<span class="paid">Ticketed</span>' if e.get('tickets') else '')
     hours = f'<p class="hours">{E(e["hours"])}</p>' if e.get('hours') else ''
     official = ''
-    if e.get('source') or e.get('organizer'):
-        href = e.get('source') or e['organizer'][1]
+    if e.get('organizer'):
         official = (f'<span class="sep" aria-hidden="true"> · </span>'
-                    f'<a class="watch off" href="{E(href)}" target="_blank" rel="noopener">Official info ↗</a>')
+                    f'<a class="watch off" href="{E(e["organizer"][1])}" target="_blank" rel="noopener">Official info ↗</a>')
     return f"""<article class="event">
       <div class="when">{E(when(e))}{status}{admit}</div>
       <div class="what">
