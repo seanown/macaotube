@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-IN_TITLE = re.compile(r'maca[uo]|澳門|澳门|taipa|coloane|cotai', re.I)
+IN_TITLE = re.compile(r'maca[uo]|澳門|澳门|taipa|coloane|cotai|幻彩耀濠江', re.I)
 SPAM = re.compile(r'toto|togel|live draw|keluaran|result macau|data macau|prediksi|'
                   r'national anthem|remix|karaoke|nonstop|songs\b|lagu|bokep|slot gacor|full movie|'
                   r'full action movie|multi-sub', re.I)
@@ -23,8 +23,9 @@ GP = re.compile(r'格蘭披治|grand prix', re.I)
 
 TOPICS = [  # first match wins; English and Chinese keywords
     ('Grand Prix', r'grand prix|格蘭披治|\bgp\b|\bf3\b|\bfia\b|motorcycle race|racing|guia circuit|賽車'),
-    ('Festivals & events', r'festival|節|fireworks|煙花|light up|光影|lunar new year|新春|春節|中秋|carnival|嘉年華|parade|巡遊|'
-                           r'celebrat|慶祝|christmas|聖誕|anniversary|creatorweek|創作者大會|expo|博覽|countdown|倒數'),
+    ('Festivals & events', r'festival|節|fireworks|煙花|light up|光影|幻彩耀濠江|lunar new year|新春|春節|中秋|carnival|嘉年華|parade|巡遊|'
+                           r'celebrat|慶祝|christmas|聖誕|anniversary|creatorweek|創作者大會|expo|博覽|countdown|倒數|'
+                           r'new year.?s eve|除夕|tap seac|塔石'),
     ('Food', r'food|\beat\b|eating|egg tart|蛋撻|pork chop|豬扒|restaurant|michelin|dessert|noodle|\bbuns?\b|cuisine|美食|葡國菜|土生菜|餐|'
              r'gastronom|cafe|snack|serradura|treats|asmr|小食|甜品'),
     ('Heritage & history', r'heritage|世遺|世界遺產|history|歷史|portugu|colonial|ruins|大三巴|st\.? paul|a-ma|媽閣|temple|廟|'

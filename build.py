@@ -7,13 +7,14 @@ filters, search and "Show more".
 Output
   site/index.html, site/videos/, site/shorts/, site/official/, site/creators/,
   site/topics/ (directory) and site/topics/<slug>/, site/about/, site/later/,
-  site/404.html, site/videos.json, site/sitemap.xml, site/robots.txt, site/urls.txt
+  site/404.html, site/videos.json, site/new-this-week.json, site/sitemap.xml, site/robots.txt, site/llms.txt, site/urls.txt
   plus everything in static/ (icons, preview image, logo, IndexNow key).
 """
 import datetime as dt, html, json, os, shutil
 import re
 from datetime import timezone
-from pages import SITE, NAME, TOPICS, SECTIONS, EVENTS, PACKAGES, PARTNER_EMAIL, SPONSORS, SOCIAL, GP_HUB, GP_OFFICIAL, FF_HUB, topic_path
+from pages import (SITE, NAME, TOPICS, SECTIONS, EVENTS, SEASON, SEASONAL_EVENTS, WINTER_FACTS, WINTER_FAQ,
+                   PACKAGES, PARTNER_EMAIL, SPONSORS, SOCIAL, GP_HUB, GP_OFFICIAL, FF_HUB, topic_path)
 from rerank import IN_TITLE, SPAM, OFF_TOPIC, CULTURE, GP, CJK, LATIN_WORD, topic as classify_topic
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -98,6 +99,46 @@ def new_this_week(n=NEW_THIS_WEEK_N):
     pool = [v for v in new_this_week_pool() if days_since(v['published']) <= NEW_THIS_WEEK_DAYS]
     pool.sort(key=lambda v: (v['published'], v['views']), reverse=True)
     return pool[:n]
+
+
+def watch_later_extras():
+    """Homepage-only rows Watch later may need after they leave the six picks.
+
+    Official uploads skip the 300-view floor for 30 days here so a saved ID
+    stays resolvable while YouTube data is still considered fresh. These rows
+    are never written back to ranked or videos.json.
+    """
+    creators = json.load(open(os.path.join(HERE, 'data', 'videos.json')))
+    official = json.load(open(os.path.join(HERE, 'data', 'official.json')))
+    now = dt.datetime.now(timezone.utc)
+    ranked = {v['id'] for v in DATA}
+    seen, out = set(), []
+    for raw in official + creators:
+        v = dict(raw)
+        if v['id'] in seen or v['id'] in ranked:
+            continue
+        seen.add(v['id'])
+        v.setdefault('lang', 'English')
+        v.setdefault('official', False)
+        t = v['title']
+        recent_official = bool(v['official']) and days_since(v['published']) <= 30
+        if v['official']:
+            if OFF_TOPIC.search(t + ' ' + v.get('desc', '')[:120]) and not GP.search(t):
+                continue
+            if v['views'] < 300 and not recent_official:
+                continue
+            if str(v.get('channel', '')).startswith('DSCD') and classify_topic(t) not in CULTURE:
+                continue
+        else:
+            if not IN_TITLE.search(t):
+                continue
+            if SPAM.search(t):
+                continue
+        fetched = dt.datetime.fromisoformat(v.get('fetched') or now.date().isoformat()).replace(tzinfo=timezone.utc)
+        if (now - fetched).days > 30:
+            continue
+        out.append(listing_record(v))
+    return out
 
 
 NEW_THIS_WEEK = new_this_week()
@@ -200,9 +241,13 @@ def fmt_range(a, b, short=False):
     return f"{a.day} {m(a)}{'' if short or a.year == b.year else f' {a.year}'} – {b.day} {m(b)}{yr}"
 
 
+def all_events():
+    return list(EVENTS) + list(SEASONAL_EVENTS)
+
+
 def upcoming():
     out = []
-    for e in EVENTS:
+    for e in all_events():
         last = dt.date.fromisoformat(e['end']) if 'end' in e else dt.date.fromisoformat(e['sort']) + dt.timedelta(days=31)
         if last >= TODAY:
             first = dt.date.fromisoformat(e.get('start', e.get('sort')))
@@ -347,6 +392,10 @@ if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 shutil.copytree(os.path.join(HERE, 'static'), OUT)
 json.dump(DATA, open(os.path.join(OUT, 'videos.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# Homepage-only rows stay out of ranked/videos.json, but Watch later still needs them
+# even after a video leaves the six homepage picks.
+json.dump(watch_later_extras(),
+          open(os.path.join(OUT, 'new-this-week.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 urls = []
 
 # section pages: home, videos, shorts, official, creators
@@ -442,6 +491,48 @@ def offer_valid_from(e):
     return f'{day}T00:00:00+08:00'
 
 
+def event_iso(e, key):
+    """Date, or local Macao datetime when a start/end clock time is stored."""
+    day = e[key]
+    clock = e.get('start_time' if key == 'start' else 'end_time')
+    return f'{day}T{clock}:00+08:00' if clock else day
+
+
+def event_schema(e):
+    return {'@context': 'https://schema.org', '@type': 'Event', 'name': e['name'],
+            'startDate': event_iso(e, 'start'), 'endDate': event_iso(e, 'end') if 'end' in e else event_iso(e, 'start'),
+            'eventStatus': 'https://schema.org/EventScheduled',
+            'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+            'description': e['what'], 'url': event_page_url(e),
+            'image': [SITE + '/og.png'],
+            'location': {'@type': 'Place', 'name': e['where'],
+                         'address': {'@type': 'PostalAddress', 'addressLocality': 'Macao', 'addressCountry': 'MO'}},
+            **event_extras(e)}
+
+
+def event_card(e):
+    status = ('<span class="now">On now</span>' if e['_now'] else '<span class="tbc">Provisional dates</span>' if e.get('provisional')
+              else '' if 'start' in e else '<span class="tbc">Dates to be confirmed</span>')
+    admit = ('<span class="free">Free</span>' if e.get('free')
+             else f'<span class="paid">Tickets from MOP {e["price"]}</span>' if 'price' in e
+             else '<span class="paid">Ticketed</span>' if e.get('tickets') else '')
+    hours = f'<p class="hours">{E(e["hours"])}</p>' if e.get('hours') else ''
+    official = ''
+    if e.get('organizer'):
+        official = (f'<span class="sep" aria-hidden="true"> · </span>'
+                    f'<a class="watch off" href="{E(e["organizer"][1])}" target="_blank" rel="noopener">Official info ↗</a>')
+    return f"""<article class="event">
+      <div class="when">{E(when(e))}{status}{admit}</div>
+      <div class="what">
+        <h2>{E(e['name'])}</h2>
+        <p class="where">{E(e['where'])}</p>
+        {hours}
+        <p>{E(e['what'])}</p>
+        <a class="watch" href="{E(e['link'])}">Watch videos →</a>{official}
+      </div>
+    </article>"""
+
+
 def event_extras(e):
     """Event organizer and offers from the facts already stored on the event.
 
@@ -471,34 +562,47 @@ def event_extras(e):
 
 # what's on
 evs = upcoming()
-ev_cards, ev_ld = [], []
-for e in evs:
-    status = ('<span class="now">On now</span>' if e['_now'] else '<span class="tbc">Provisional dates</span>' if e.get('provisional')
-              else '' if 'start' in e else '<span class="tbc">Dates to be confirmed</span>')
-    ev_cards.append(f"""<article class="event">
-      <div class="when">{E(when(e))}{status}</div>
-      <div class="what">
-        <h2>{E(e['name'])}</h2>
-        <p class="where">{E(e['where'])}</p>
-        <p>{E(e['what'])}</p>
-        <a class="watch" href="{E(e['link'])}">Watch videos →</a>{f'<span class="sep" aria-hidden="true"> · </span><a class="watch off" href="{E(e["organizer"][1])}" target="_blank" rel="noopener">Official info ↗</a>' if e.get('organizer') else ''}
-      </div>
-    </article>""")
-    if 'start' in e:
-        ev_ld.append({'@context': 'https://schema.org', '@type': 'Event', 'name': e['name'], 'startDate': e['start'], 'endDate': e['end'],
-                      'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
-                      'description': e['what'], 'url': event_page_url(e),
-                      'image': [SITE + '/og.png'],
-                      'location': {'@type': 'Place', 'name': e['where'], 'address': {'@type': 'PostalAddress', 'addressLocality': 'Macao', 'addressCountry': 'MO'}},
-                      **event_extras(e)})
+season_now = [e for e in evs if e.get('season') == SEASON['id']]
+annual_now = [e for e in evs if not e.get('season')]
+ev_ld = [event_schema(e) for e in evs if 'start' in e]
+season_html = ''
+if season_now:
+    facts = ''.join(f'<div><dt>{E(k)}</dt><dd>{E(val)}</dd></div>' for k, val in WINTER_FACTS)
+    faq_html = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in WINTER_FAQ)
+    season_html = (
+        f'    <section class="season" id="winter-2026-27">\n'
+        f'      <h2>{E(SEASON["heading"])}</h2>\n'
+        f'      <p class="intro">{E(SEASON["intro"])}</p>\n'
+        f'      <div class="events">{"".join(event_card(e) for e in season_now)}</div>\n'
+        f'    </section>\n'
+        f'    <section class="quickfacts">\n'
+        f'      <h2>Macao Winter 2026–2027 Quick Facts</h2>\n'
+        f'      <dl class="facts">{facts}</dl>\n'
+        f'    </section>\n'
+        f'    <section class="faq">\n'
+        f'      <h2>Macao winter FAQ</h2>\n'
+        f'      {faq_html}\n'
+        f'    </section>\n')
+annual_html = ''
+if annual_now:
+    annual_html = ('    <section class="annual">\n'
+                   '      <h2>Annual festivals and events</h2>\n'
+                   '      <p class="intro">The yearly calendar, including dates that are confirmed and festivals whose usual timing is shown until this year\'s dates are announced.</p>\n'
+                   f'      <div class="events">{"".join(event_card(e) for e in annual_now)}</div>\n'
+                   '    </section>\n')
 whats_on = (f'    <div class="head"><h1>What\'s on in Macao</h1><p class="intro">Festivals, races and celebrations coming up in Macao, '
             'with the videos to watch before you go. Where this season\'s dates have not been announced yet, we show the usual timing. '
             'Always check the organiser\'s official site before you travel.</p></div>\n'
-            f'    <div class="events">{"".join(ev_cards)}</div>')
-urls.append(page('/whats-on/', title="What's On in Macau: Festivals and Events Calendar",
-                 description='Upcoming festivals and events in Macao: the Grand Prix, the Food Festival, Light Up Macao, Chinese New Year, the fireworks contest and more, with videos of each.',
+            + season_html + annual_html)
+faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+    {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in WINTER_FAQ]} if season_now else None
+urls.append(page('/whats-on/', title="What's On in Macau: Light Up Macao, New Year and Festivals",
+                 description='What\'s on in Macao this winter: Light Up Macao 2026, the Tap Seac Christmas Market, New Year\'s Eve countdowns and fireworks, Chinese New Year 2027, and the annual festival calendar, with videos of each.',
                  view_html=whats_on, rail_key='whats-on',
-                 ld=[{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': "What's on in Macao", 'url': SITE + '/whats-on/'}] + ev_ld))
+                 ld=[{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': "What's on in Macao",
+                      'url': SITE + '/whats-on/',
+                      'description': 'Macao events calendar with confirmed winter 2026-2027 dates, hours, venues and official organisers.'}]
+                    + ev_ld + ([faq_ld] if faq_ld else [])))
 
 # Grand Prix race-week hub
 gp, H = [v for v in DATA if v['topic'] == 'Grand Prix'], GP_HUB
@@ -785,6 +889,31 @@ open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{u}</loc><lastmod>{BUILT}</lastmod><changefreq>daily</changefreq></url>\n' for u in urls)
     + '</urlset>\n')
-open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /later/\n\nSitemap: {SITE}/sitemap.xml\n')
+open(os.path.join(OUT, 'robots.txt'), 'w').write(
+    f'User-agent: *\nAllow: /\nDisallow: /later/\n\nSitemap: {SITE}/sitemap.xml\n'
+    f'# LLM / answer-engine summary: {SITE}/llms.txt\n')
+llms = [
+    '# MacaoTube',
+    '',
+    '> Independent first-stop video and events guide to Macao (Macau). Use this site to discover Macao through its most-watched videos and a checked calendar of festivals, winter events and official organisers.',
+    '',
+    'MacaoTube is an independent guide, not a government site. Titles use Macau, the spelling many visitors search; Macao is the official English spelling. Event dates, hours, venues and free or ticketed status on What\'s on are taken from official organisers such as the Macao Government Tourism Office, the Culture and Sports Bureau and the Municipal Affairs Bureau. Always confirm with the organiser before travelling.',
+    '',
+    '## Key pages',
+]
+for u in urls:
+    llms.append(f'- {u}')
+llms += [
+    '',
+    '## Winter 2026-2027',
+    f'- What\'s on, including Light Up Macao 2026, New Year\'s Eve and Chinese New Year: {SITE}/whats-on/',
+    f'- Festival videos: {SITE}/topics/festivals/',
+    '',
+    '## Optional',
+    f'- Sitemap: {SITE}/sitemap.xml',
+    f'- About: {SITE}/about/',
+    '',
+]
+open(os.path.join(OUT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(llms))
 open(os.path.join(OUT, 'urls.txt'), 'w').write('\n'.join(urls) + '\n')
 print(f'{len(DATA)} videos, {len(urls)} indexable pages -> site/')
