@@ -12,7 +12,9 @@ Output
 """
 import datetime as dt, html, json, os, shutil
 import re
+from datetime import timezone
 from pages import SITE, NAME, TOPICS, SECTIONS, EVENTS, PACKAGES, PARTNER_EMAIL, SPONSORS, SOCIAL, GP_HUB, GP_OFFICIAL, FF_HUB, topic_path
+from rerank import IN_TITLE, SPAM, OFF_TOPIC, CULTURE, GP, CJK, LATIN_WORD, topic as classify_topic
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'site')
@@ -30,6 +32,76 @@ DATA = [{k: r[k] for k in KEEP} for r in json.load(open(os.path.join(HERE, 'data
 DATA.sort(key=lambda v: (v['tier'], -v['views']))  # English first, then most viewed
 assert 'AIza' not in json.dumps(DATA), 'API key must never reach the published site'
 TOPIC_ORDER = sorted(TOPICS, key=lambda t: -sum(v['topic'] == t for v in DATA))
+NEW_THIS_WEEK_N = 6
+NEW_THIS_WEEK_DAYS = 7
+
+
+def days_since(published):
+    return (TODAY - dt.date.fromisoformat(published)).days
+
+
+def listing_record(v):
+    """Copy a catalogue row into the fields the cards and videos.json already use."""
+    v = dict(v)
+    v.setdefault('lang', 'English')
+    v.setdefault('official', False)
+    t = v['title']
+    v['topic'] = classify_topic(t)
+    v['short'] = v['seconds'] <= 180
+    if v['official'] and v['topic'] == 'Travel & sights' and str(v.get('channel', '')).startswith('澳門文化局'):
+        v['topic'] = 'Arts & music'
+    if CJK.search(t) and not LATIN_WORD.search(t):
+        v['lang'] = 'Chinese'
+    v['tier'] = 0 if v.get('lang') == 'English' else 1
+    return {k: v[k] for k in KEEP}
+
+
+def new_this_week_pool():
+    """Videos eligible for New this week, read from videos.json and official.json.
+
+    Listing rules match ranked.json, except official videos published in the last
+    7 days skip the 300-view floor. This pool is never written back to ranked.
+    """
+    creators = json.load(open(os.path.join(HERE, 'data', 'videos.json')))
+    official = json.load(open(os.path.join(HERE, 'data', 'official.json')))
+    now = dt.datetime.now(timezone.utc)
+    seen, out = set(), []
+    for raw in official + creators:  # official first, so its record wins on duplicates
+        v = dict(raw)
+        if v['id'] in seen:
+            continue
+        seen.add(v['id'])
+        v.setdefault('lang', 'English')
+        v.setdefault('official', False)
+        t = v['title']
+        recent_official = bool(v['official']) and days_since(v['published']) <= NEW_THIS_WEEK_DAYS
+        if v['official']:
+            if OFF_TOPIC.search(t + ' ' + v.get('desc', '')[:120]) and not GP.search(t):
+                continue
+            if v['views'] < 300 and not recent_official:
+                continue
+            if str(v.get('channel', '')).startswith('DSCD') and classify_topic(t) not in CULTURE:
+                continue
+        else:
+            if not IN_TITLE.search(t):
+                continue
+            if SPAM.search(t):
+                continue
+        fetched = dt.datetime.fromisoformat(v.get('fetched') or now.date().isoformat()).replace(tzinfo=timezone.utc)
+        if (now - fetched).days > 30:
+            continue
+        out.append(listing_record(v))
+    return out
+
+
+def new_this_week(n=NEW_THIS_WEEK_N):
+    pool = [v for v in new_this_week_pool() if days_since(v['published']) <= NEW_THIS_WEEK_DAYS]
+    pool.sort(key=lambda v: (v['published'], v['views']), reverse=True)
+    return pool[:n]
+
+
+NEW_THIS_WEEK = new_this_week()
+NEW_THIS_WEEK_IDS = {v['id'] for v in NEW_THIS_WEEK}
 
 
 # ---------------------------------------------------------------- formatting (mirrors the page script)
@@ -245,10 +317,24 @@ def page(path, *, title, description, view_html, rail_key, page_js=None, ld=None
     return url if index else None
 
 
-def list_view(videos, head_html, chips, shorts=False):
-    grid = '\n    '.join(card(v) for v in videos[:PAGE_SIZE])
+def new_this_week_html(videos):
+    if not videos:
+        return ''
+    grid = '\n    '.join(card(v) for v in videos)
+    return f"""    <section class="newweek" id="newweek">
+      <h2>New this week</h2>
+      <div class="grid">
+    {grid}
+      </div>
+    </section>
+"""
+
+
+def list_view(videos, head_html, chips, shorts=False, prefix='', limit=None):
+    shown = videos[:PAGE_SIZE if limit is None else limit]
+    grid = '\n    '.join(card(v) for v in shown)
     return f"""    <div class="head" id="head">{head_html}</div>
-    <div class="bar" id="bar"><button class="chip" id="filters" aria-expanded="false" aria-controls="panel">{ICON_FILTER}Filters</button>{chips}</div>
+{prefix}    <div class="bar" id="bar"><button class="chip" id="filters" aria-expanded="false" aria-controls="panel">{ICON_FILTER}Filters</button>{chips}</div>
     <div class="panel" id="panel" hidden></div>
     <div class="grid{' shorts' if shorts else ''}" id="grid">
     {grid}
@@ -281,9 +367,19 @@ for key, s in SECTIONS.items():
                                           'target': {'@type': 'EntryPoint', 'urlTemplate': SITE + '/?q={search_term_string}'},
                                           'query-input': 'required name=search_term_string'}})
     chips = topic_chips()
+    prefix, shown, page_js = '', min(PAGE_SIZE, len(vids)), {'view': 'list', 'base': s['base'], 'shown': min(PAGE_SIZE, len(vids)), 'chips': chips}
+    view_vids = vids
+    if key == 'home':
+        # New this week wins duplicates; keep the original popular first page and do not backfill.
+        view_vids = [v for v in vids[:PAGE_SIZE] if v['id'] not in NEW_THIS_WEEK_IDS]
+        shown = len(view_vids)
+        prefix = new_this_week_html(NEW_THIS_WEEK)
+        page_js = {'view': 'list', 'base': s['base'], 'shown': shown, 'chips': chips,
+                   'home': True, 'exclude': [v['id'] for v in NEW_THIS_WEEK]}
+        ld[-1]['mainEntity'] = item_list([v for v in vids if v['id'] not in NEW_THIS_WEEK_IDS])
     urls.append(page(s['path'], title=s['title'], description=s['description'], rail_key=key, ld=ld,
-                     view_html=list_view(vids, head, chips, shorts=key == 'shorts'),
-                     page_js={'view': 'list', 'base': s['base'], 'shown': min(PAGE_SIZE, len(vids)), 'chips': chips}))
+                     view_html=list_view(view_vids, head, chips, shorts=key == 'shorts', prefix=prefix, limit=shown if key == 'home' else None),
+                     page_js=page_js))
 
 # topic pages
 for t in TOPIC_ORDER:
@@ -334,17 +430,42 @@ urls.append(page('/topics/', title='Macau Video Topics: Food, Festivals, Heritag
                  ld={'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Macao video topics', 'url': SITE + '/topics/',
                      'hasPart': [{'@type': 'CollectionPage', 'name': t, 'url': SITE + topic_path(t)} for t in TOPIC_ORDER]}))
 
+def event_page_url(e):
+    link = e.get('link') or '/whats-on/'
+    if link.startswith('/') and '?' not in link:
+        return SITE + link
+    return SITE + '/whats-on/'
+
+
+def offer_valid_from(e):
+    day = e.get('offer_from') or e.get('start') or BUILT
+    return f'{day}T00:00:00+08:00'
+
+
 def event_extras(e):
-    """Optional Event fields, only where we know them: organizer, and offers for free-entry events or a ticket page."""
+    """Event organizer and offers from the facts already stored on the event.
+
+    Free events use price 0. Paid events include a price only when the repo
+    already records one. validFrom is the ticket on-sale date when known,
+    otherwise the event start date.
+    """
     x = {}
     if e.get('organizer'):
         x['organizer'] = {'@type': 'Organization', 'name': e['organizer'][0], 'url': e['organizer'][1]}
+    ended = 'end' in e and dt.date.fromisoformat(e['end']) < TODAY
+    offer = {
+        '@type': 'Offer',
+        'priceCurrency': 'MOP',
+        'availability': 'https://schema.org/SoldOut' if ended else 'https://schema.org/InStock',
+        'url': e.get('tickets') or (e['organizer'][1] if e.get('organizer') else event_page_url(e)),
+        'validFrom': offer_valid_from(e),
+    }
     if e.get('free'):
         x['isAccessibleForFree'] = True
-        x['offers'] = {'@type': 'Offer', 'price': 0, 'priceCurrency': 'MOP', 'availability': 'https://schema.org/InStock',
-                       'url': SITE + '/whats-on/'}
-    elif e.get('tickets'):
-        x['offers'] = {'@type': 'Offer', 'url': e['tickets'], 'priceCurrency': 'MOP', 'availability': 'https://schema.org/InStock'}
+        offer['price'] = 0
+    elif 'price' in e:
+        offer['price'] = e['price']
+    x['offers'] = offer
     return x
 
 
@@ -366,7 +487,7 @@ for e in evs:
     if 'start' in e:
         ev_ld.append({'@context': 'https://schema.org', '@type': 'Event', 'name': e['name'], 'startDate': e['start'], 'endDate': e['end'],
                       'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
-                      'description': e['what'],
+                      'description': e['what'], 'url': event_page_url(e),
                       'image': [SITE + '/og.png'],
                       'location': {'@type': 'Place', 'name': e['where'], 'address': {'@type': 'PostalAddress', 'addressLocality': 'Macao', 'addressCountry': 'MO'}},
                       **event_extras(e)})
@@ -478,7 +599,7 @@ ff_ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': F['title
 if ff_ev:
     ff_ld.append({'@context': 'https://schema.org', '@type': 'FoodEvent', 'name': ff_ev['name'], 'startDate': ff_ev['start'], 'endDate': ff_ev['end'],
                   'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
-                  'description': ff_ev['what'], 'image': [SITE + '/og.png'],
+                  'description': ff_ev['what'], 'url': SITE + F['path'], 'image': [SITE + '/og.png'],
                   'location': {'@type': 'Place', 'name': 'Sai Van Lake Square',
                                'address': {'@type': 'PostalAddress', 'addressLocality': 'Macao', 'addressCountry': 'MO'}},
                   **event_extras(ff_ev)})
