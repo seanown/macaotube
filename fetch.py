@@ -40,8 +40,10 @@ QUERIES = {
     'Casinos & hotels': ['Macau casino', 'Macau hotel tour', 'Cotai strip', 'House of Dancing Water'],
     'History & culture': ['Macau history', 'Macau Portuguese culture', 'Historic Centre of Macao',
                           'A-Ma Temple Macau', 'Ruins of St Paul Macau', 'Senado Square Macau', 'Macau museum'],
-    'Festivals': ['Light Up Macao', 'Macao Food Festival', 'Macau Chinese New Year',
+    'Festivals': ['Light Up Macao', 'Light Up Macao 2026', '幻彩耀濠江 澳門', 'Macao Food Festival', 'Macau Chinese New Year',
                   'Macao International Fireworks', 'Macao Arts Festival', 'Macau Christmas',
+                  'Tap Seac Christmas Market Macau', 'Macao Countdown 2026', "Macau New Year's Eve",
+                  'Cotai fireworks drone Macau', 'Macau winter',
                   'Macau Dragon Boat race', 'Feast of the Drunken Dragon Macau', 'Lusofonia Festival Macau'],
     'Neighbourhoods': ['Taipa village', 'Coloane Macau', 'Macau Tower', 'Macau old town'],
     'Grand Prix': ['Macau Grand Prix', 'Macau Grand Prix onboard', 'Macau Motorcycle Grand Prix', 'Macau GT World Cup',
@@ -60,7 +62,7 @@ QUERIES = {
 NEWEST = ['Macau', 'Macao', 'Macau travel', 'Macau food', 'Macau vlog', 'Macau casino',
           'Light Up Macao', 'Macau Grand Prix', 'Taipa', 'Macao festival',
           'Macau Food Festival', 'Macau hotel', 'Hong Kong to Macau', 'Cotai']
-MACAU = re.compile(r'maca[uo]|澳門|澳门|taipa|coloane|cotai', re.I)
+MACAU = re.compile(r'maca[uo]|澳門|澳门|taipa|coloane|cotai|幻彩耀濠江', re.I)
 
 
 class QuotaExhausted(Exception):

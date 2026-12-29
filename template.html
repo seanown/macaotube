@@ -29,6 +29,7 @@ img { max-width: 100%; }
 [hidden] { display: none !important; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+button:active { transform: translateY(1px); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
 .skip { position: absolute; left: -9999px; top: 8px; z-index: 50; background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 8px; }
@@ -143,12 +144,16 @@ main { min-width: 0; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 48p
 .events { display: flex; flex-direction: column; max-width: 860px; }
 .event { display: grid; grid-template-columns: 200px 1fr; gap: 6px 24px; padding: 20px 0; border-top: 1px solid var(--line); }
 .event .when { font-weight: 700; font-size: 15px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font-variant-numeric: tabular-nums; }
-.event .now, .event .tbc { font-size: 11.5px; font-weight: 700; letter-spacing: .03em; padding: 2px 8px; border-radius: 999px; }
+.event .now, .event .tbc, .event .free, .event .paid { font-size: 11.5px; font-weight: 700; letter-spacing: .03em; padding: 2px 8px; border-radius: 999px; }
 .event .now { background: var(--accent); color: #fff; }
-.event .tbc { background: var(--surface); color: var(--muted); }
+.event .tbc, .event .paid { background: var(--surface); color: var(--muted); }
+.event .free { background: var(--accent-soft); color: var(--accent); }
 .event h2 { margin: 0 0 2px; font-size: 18px; }
 .event p { margin: 0 0 6px; line-height: 1.55; max-width: 65ch; }
-.event .where { color: var(--muted); font-size: 13.5px; }
+.event .where, .event .hours { color: var(--muted); font-size: 13.5px; }
+.season, .annual, .quickfacts { max-width: 860px; margin: 0 0 28px; }
+.season h2, .annual h2, .quickfacts h2 { margin: 0 0 8px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.season .intro, .annual .intro { margin: 0 0 8px; color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 72ch; }
 .event .watch { color: var(--accent); font-weight: 600; }
 .event .watch:hover { text-decoration: underline; }
 @media (max-width: 560px) { .event { grid-template-columns: 1fr; } }
