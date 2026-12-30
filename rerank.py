@@ -9,10 +9,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 IN_TITLE = re.compile(r'maca[uo]|澳門|澳门|taipa|coloane|cotai|幻彩耀濠江', re.I)
 SPAM = re.compile(r'toto|togel|live draw|keluaran|result macau|data macau|prediksi|'
                   r'national anthem|remix|karaoke|nonstop|songs\b|lagu|bokep|slot gacor|full movie|'
-                  r'full action movie|multi-sub', re.I)
+                  r'full action movie|multi-sub|tolong|\btkw\b', re.I)
 # Official channels also post sports and government admin; keep tourism and culture only.
 OFF_TOPIC = re.compile(r'體育|运动|運動|足球|籃球|排球|乒乓|羽毛球|游泳|田徑|馬拉松|marathon|錦標賽|championship|'
-                       r'全運|運動會|體操|武術|龍舟賽|sport|football|basketball|volleyball|'
+                       r'全運|運動會|體操|武術|龍舟賽|sport|football|basketball|volleyball|\beasl\b|super league|'
                        r'長跑|长跑|賽道|挑戰賽|武林|體質|健康|exercício|saúde|covid|抗原|康碼|財政局|電子服務|政務|報考|'
                        r'交通安排|交通管制|號碼布|冠軍賽|競技|\b10k\b|'
                        r'記者會|新聞發布|招標|招聘|簡介會|說明會|立法|施政|預算|tender|press conference|recruit', re.I)

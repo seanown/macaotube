@@ -88,6 +88,8 @@ def new_this_week_pool():
                 continue
             if SPAM.search(t):
                 continue
+            if OFF_TOPIC.search(t + ' ' + v.get('desc', '')[:120]) and not GP.search(t):
+                continue
         fetched = dt.datetime.fromisoformat(v.get('fetched') or now.date().isoformat()).replace(tzinfo=timezone.utc)
         if (now - fetched).days > 30:
             continue
@@ -375,6 +377,18 @@ def new_this_week_html(videos):
 """
 
 
+
+def read_text_strip():
+    """Homepage pointer to the text side: guides and Q&A on ownsean.com (split by format)."""
+    q = 'https://ownsean.com/macau-qa.html?utm_source=macaotube&utm_medium=referral&utm_campaign=text_entry'
+    g = 'https://ownsean.com/questions.html?utm_source=macaotube&utm_medium=referral&utm_campaign=text_entry'
+    return f"""    <section class="readmore" id="readmore" aria-label="Prefer reading?">
+      <h2>Prefer reading?</h2>
+      <p>Video shows you what Macao looks like. For written guides and direct answers to the questions visitors ask most, read <b>Sean Own</b>'s Macao pages:</p>
+      <p class="readmore-links"><a href="{q}" target="_blank" rel="noopener">Macao Q&amp;A: direct answers →</a><a href="{g}" target="_blank" rel="noopener">All questions →</a></p>
+    </section>
+"""
+
 def list_view(videos, head_html, chips, shorts=False, prefix='', limit=None):
     shown = videos[:PAGE_SIZE if limit is None else limit]
     grid = '\n    '.join(card(v) for v in shown)
@@ -405,6 +419,7 @@ for key, s in SECTIONS.items():
     head = f'<h1>{E(s["h1"])}</h1><p class="intro">{E(s["intro"])}</p>{count}'
     if key == 'home':
         head += coming_up_strip()
+        head += read_text_strip()
     head += sponsor_line(s['path'])
     ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': s['title'], 'url': SITE + s['path'],
            'description': s['description'], 'inLanguage': 'en', 'about': {'@type': 'Place', 'name': 'Macao'},
@@ -908,6 +923,10 @@ llms += [
     '## Winter 2026-2027',
     f'- What\'s on, including Light Up Macao 2026, New Year\'s Eve and Chinese New Year: {SITE}/whats-on/',
     f'- Festival videos: {SITE}/topics/festivals/',
+    '',
+    '## Prefer reading?',
+    '- MacaoTube is video-first. Written guides and direct answers to the questions visitors ask most are by Sean Own: https://ownsean.com/macau-qa.html',
+    '- All questions framework: https://ownsean.com/questions.html',
     '',
     '## Optional',
     f'- Sitemap: {SITE}/sitemap.xml',
