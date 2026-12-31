@@ -373,15 +373,16 @@ SPONSORS = {}
 GP_OFFICIAL = 'https://www.macau.grandprix.gov.mo/'
 GP_HUB = {
     'path': '/grand-prix/',
-    'title': 'Macau Grand Prix 2026: Dates, Races, Tickets and the Best Videos',
-    'description': 'The 73rd Macau Grand Prix runs 19-22 November 2026 on the Guia Circuit. Dates, the seven races, tickets, where to watch, and the best onboard laps, races and crashes on YouTube.',
+    'title': 'Macau Grand Prix 2027: Provisional Dates, Tickets and the Best Videos',
+    'description': 'The 74th Macau Grand Prix is expected in November 2027 (reports point to 19-22 November; not yet confirmed by the organiser). How to plan: tickets, seats, the Guia Circuit, and the best onboard laps and race videos.',
     'intro': ('Every November, the streets of Macao turn into the Guia Circuit, a 6.1 km track with walls inches from the cars '
-              'and a hairpin so tight that drivers queue to get round it. Here is what is on this year, how to go, '
+              'and a hairpin so tight that drivers queue to get round it. Here is what to expect in 2027, how to go, '
               'and the videos to watch before race week.'),
     'facts': [
-        ('When', '19-22 November 2026. Thursday and Friday are practice and qualifying; Saturday and Sunday are race days.'),
+        ('When', '2027: the 74th Macau Grand Prix is expected in November 2027; reports point to 19-22 November, but the organiser has not confirmed yet. '
+                 'The last edition ran 19-22 November 2026. Thursday and Friday are practice and qualifying; Saturday and Sunday are race days.'),
         ('Where', 'Guia Circuit, a 6.1 km street track around the Macao peninsula, first raced in 1954.'),
-        ('Edition', 'The 73rd Macau Grand Prix and the 58th Macau Motorcycle Grand Prix.'),
+        ('Edition', 'The 2027 race is the 74th Macau Grand Prix. The last edition (2026) was the 73rd, with the 58th Macau Motorcycle Grand Prix.'),
         ('Races', 'Macau Grand Prix (FIA FR World Cup), Macau GT Cup (FIA GT World Cup), Macau Guia Race (FIA TCR World Tour), '
                   'FIA F4 World Cup, Macau Motorcycle Grand Prix, Greater Bay Area GT Cup (GT4) and Macau Roadsport Challenge.'),
         ('Tickets', 'On sale since 9 October through Macau Ticket, Kwong Sing stores, Trip.com, Ctrip and Damai, plus booths by the stands '
@@ -389,9 +390,9 @@ GP_HUB = {
                     'cost MOP 400 at the Reservoir Stand, MOP 750 at the Grandstand and MOP 1,200 for a reserved seat at the Lisboa Bend. Everyone aged 2 or over needs a ticket.'),
     ],
     'faq': [
-        ('When is the Macau Grand Prix 2026?',
-         'The 73rd Macau Grand Prix runs from 19 to 22 November 2026. Thursday 19 and Friday 20 November are practice and qualifying days; '
-         'the races are on Saturday 21 and Sunday 22 November.'),
+        ('When is the Macau Grand Prix 2027?',
+         'The 74th Macau Grand Prix is expected in November 2027. Reports point to 19-22 November 2027, but the organiser has not confirmed the dates yet. '
+         'The 2026 edition ran 19-22 November, so Thursday and Friday would be practice and qualifying days and the races would be at the weekend.'),
         ('Where is the Macau Grand Prix held?',
          'On the Guia Circuit, a 6.1 km street circuit on the Macao peninsula that has hosted racing since 1954. Its Melco Hairpin is only '
          'about 7 metres wide, one of the tightest corners in international motorsport.'),
@@ -407,7 +408,7 @@ GP_HUB = {
          'Macao residents with a student card, aged 65 or over or with a disability card can buy a MOP 150 Reservoir Stand ticket on race days.'),
         ('Can I watch the Macau Grand Prix for free?',
          'From 2023 to 2025 the FIA streamed the FR, F3, F4 and GT World Cup races at Macau live on its YouTube channel, and the full replays '
-         'are still online; you will find them in the rows above. Check the FIA channel nearer race week to see whether 2026 is streamed too.'),
+         'are still online; you will find them in the rows above. Check the FIA channel nearer race week to see whether 2027 is streamed too.'),
     ],
     # Each video joins the first row whose pattern matches its title; rows under 3 videos are hidden.
     'skip': r'disney|assetto|game vs|gran turismo|iracing|f1 2026|karting',

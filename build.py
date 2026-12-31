@@ -611,8 +611,8 @@ whats_on = (f'    <div class="head"><h1>What\'s on in Macao</h1><p class="intro"
             + season_html + annual_html)
 faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
     {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in WINTER_FAQ]} if season_now else None
-urls.append(page('/whats-on/', title="What's On in Macau: Light Up Macao, New Year and Festivals",
-                 description='What\'s on in Macao this winter: Light Up Macao 2026, the Tap Seac Christmas Market, New Year\'s Eve countdowns and fireworks, Chinese New Year 2027, and the annual festival calendar, with videos of each.',
+urls.append(page('/whats-on/', title="What's On in Macau: January 2027 Events, Chinese New Year and Festivals",
+                 description='What\'s on in Macao now: New Year\'s Eve countdowns and fireworks, the Tap Seac Christmas Market until early January, Chinese New Year on 6 February 2027, and the annual festival and race calendar, with videos of each.',
                  view_html=whats_on, rail_key='whats-on',
                  ld=[{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': "What's on in Macao",
                       'url': SITE + '/whats-on/',
@@ -647,7 +647,7 @@ rows_html = ''.join(f"""
 faq_html = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in H['faq'])
 gp_html = f"""    <div class="head" id="head">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/whats-on/">What's on</a></nav>
-      <h1>Macau Grand Prix {TODAY.year}</h1>
+      <h1>Macau Grand Prix 2027</h1>
       <p class="intro">{E(H['intro'])}</p>
       {sponsor_line(H['path'])}
     </div>
