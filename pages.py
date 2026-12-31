@@ -464,4 +464,5 @@ SOCIAL = [
     ('X', 'https://x.com/MacaoTube'),
     ('YouTube', 'https://www.youtube.com/@macaotube_org'),
     ('TikTok', 'https://www.tiktok.com/@macaotube'),
+    ('Meet Macao', 'https://www.meetmacao.com/'),
 ]

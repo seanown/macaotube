@@ -378,10 +378,245 @@ def new_this_week_html(videos):
 
 
 
+# Written answers for video topics: Meet Macao Q&A (text side of the same guide).
+READ_MORE = {
+ "Travel & sights": {
+  "url": "https://www.meetmacao.com/things-to-do",
+  "label": "Things to do in Macao",
+  "qs": []
+ },
+ "Festivals & events": {
+  "url": "https://www.meetmacao.com/macau-qa/topic-festivals.html",
+  "label": "What's on in Macao",
+  "qs": [
+   [
+    "https://www.meetmacao.com/macau-qa/macau-chinese-new-year.html",
+    "When is Chinese New Year in Macau, and is it a good time to visit?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/macau-fireworks.html",
+    "Does Macau have fireworks? When is the International Fireworks Display Contest?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/whats-on-macau.html",
+    "What's on in Macau this month? (events calendar)"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/best-time-to-visit-macau.html",
+    "When is the best time to visit Macau? (weather by month)"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/macau-christmas-new-year.html",
+    "What is Christmas and New Year like in Macau?"
+   ]
+  ]
+ },
+ "Food": {
+  "url": "https://www.meetmacao.com/macau-qa/topic-food.html",
+  "label": "Food & drink in Macao",
+  "qs": [
+   [
+    "https://www.meetmacao.com/macau-qa/macau-famous-food.html",
+    "What food is Macau famous for?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/macau-egg-tart.html",
+    "Portuguese egg tart vs Macau egg tart: what's the difference and where's the best?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/macau-pork-chop-bun.html",
+    "Where can I eat the best pork chop bun in Macau?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/macanese-cuisine.html",
+    "What is Macanese food, and where do I try it?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/macau-souvenirs.html",
+    "What souvenirs should I buy in Macau?"
+   ]
+  ]
+ },
+ "Heritage & history": {
+  "url": "https://www.meetmacao.com/macau-qa/topic-heritage.html",
+  "label": "Macao heritage guide",
+  "qs": [
+   [
+    "https://www.meetmacao.com/macau-qa/macau-or-macao.html",
+    "Is it Macau or Macao?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/is-macau-a-country.html",
+    "Is Macau a country? Is Macau part of China?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/portuguese-macau-history.html",
+    "Why does Macau have Portuguese influence? How long was it Portuguese?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/macau-language.html",
+    "What language do people speak in Macau? Is Portuguese still spoken?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/ruins-of-st-paul.html",
+    "What are the Ruins of St. Paul's, and how do I get there?"
+   ]
+  ]
+ },
+ "Arts & music": {
+  "url": "https://www.meetmacao.com/essays",
+  "label": "Essays on Macao by Sean",
+  "qs": []
+ },
+ "Traditions & local life": {
+  "url": "https://www.meetmacao.com/macau-qa/topic-culture-life.html",
+  "label": "Life and culture in Macao",
+  "qs": [
+   [
+    "https://www.meetmacao.com/macau-qa/english-in-macau.html",
+    "Do people speak English in Macau?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/macau-language-basics.html",
+    "How do I say hello and thank you in Cantonese?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/cantonese-in-macau.html",
+    "Is Cantonese dying in Macau?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/is-macau-safe.html",
+    "Is Macau safe? At night, for solo female travellers?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/is-macau-expensive.html",
+    "Is Macau expensive for tourists?"
+   ]
+  ]
+ },
+ "Casinos & shows": {
+  "url": "https://www.meetmacao.com/macau-qa/topic-casinos-shows.html",
+  "label": "Casinos and shows in Macao",
+  "qs": [
+   [
+    "https://www.meetmacao.com/macau-qa/best-casinos-macau.html",
+    "Which casinos should I visit in Macau?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/how-many-casinos-macau.html",
+    "How many casinos are there in Macau?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/macau-casino-age.html",
+    "What is the minimum age to enter a Macau casino?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/macau-casino-rules.html",
+    "Is casino entry free? Dress code and smoking rules"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/best-shows-macau.html",
+    "What are the best shows in Macau?"
+   ]
+  ]
+ },
+ "Hotels": {
+  "url": "https://www.meetmacao.com/where-to-stay",
+  "label": "Where to stay in Macao",
+  "qs": []
+ },
+ "Grand Prix": {
+  "url": "https://www.meetmacao.com/macau-qa/topic-grand-prix.html",
+  "label": "Macau Grand Prix guide",
+  "qs": [
+   [
+    "https://www.meetmacao.com/macau-qa/what-is-macau-grand-prix.html",
+    "What is the Macau Grand Prix?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/macau-grand-prix-dates.html",
+    "When is the Macau Grand Prix? (2026 / 2027 dates)"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/macau-grand-prix-formula.html",
+    "Is the Macau Grand Prix F1 or F3? Which formulas race?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/macau-grand-prix-tickets.html",
+    "How can I watch the Macau Grand Prix? Tickets and best viewing spots"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/guia-circuit.html",
+    "Where is Guia Circuit, and can I drive or walk the track?"
+   ]
+  ]
+ },
+ "Getting there": {
+  "url": "https://www.meetmacao.com/macau-qa/topic-getting-there.html",
+  "label": "Getting around Macao",
+  "qs": [
+   [
+    "https://www.meetmacao.com/macau-qa/hong-kong-to-macau.html",
+    "How do I get from Hong Kong to Macau?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/hong-kong-macau-ferry-time.html",
+    "How long does the ferry from Hong Kong to Macau take?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/hong-kong-macau-ferry-price.html",
+    "How much is the Hong Kong to Macau ferry, and is it worth it vs the bridge bus?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/macau-ferry-booking.html",
+    "Do I need to book the Macau ferry in advance?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/hzmb-bridge-bus.html",
+    "Is the Hong Kong–Zhuhai–Macau Bridge bus 24 hours? How long is the trip?"
+   ]
+  ]
+ },
+ "Living there": {
+  "url": "https://www.meetmacao.com/macau-qa/topic-living-working.html",
+  "label": "Living in Macao",
+  "qs": [
+   [
+    "https://www.meetmacao.com/macau-qa/work-in-macau.html",
+    "Can foreigners work in Macau?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/get-a-job-in-macau.html",
+    "How do I get a job in Macau?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/hong-kong-residents-live-work-macau.html",
+    "Can Hong Kong residents live and work in Macau?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/macau-residency.html",
+    "How can I get residency in Macau?"
+   ],
+   [
+    "https://www.meetmacao.com/macau-qa/cost-of-living-macau.html",
+    "What is the cost of living in Macau?"
+   ]
+  ]
+ }
+}
+def read_strip(t):
+    """'Prefer reading?' block under a topic or event page: five written answers + the topic guide."""
+    r = READ_MORE.get(t)
+    if not r: return ''
+    qs = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{q}</a></li>' for u, q in r['qs'])
+    return (f'    <section class="readmore" aria-label="Prefer reading?"><h2>Prefer reading?</h2>'
+            f'<p>Written answers from Meet Macao, the text side of this guide:</p><ul class="readmore-qs">{qs}</ul>'
+            f'<p class="readmore-links"><a href="{r["url"]}" target="_blank" rel="noopener">{r["label"]} →</a></p></section>\n')
+
 def read_text_strip():
-    """Homepage pointer to the text side: guides and Q&A on ownsean.com (split by format)."""
-    q = 'https://ownsean.com/macau-qa.html?utm_source=macaotube&utm_medium=referral&utm_campaign=text_entry'
-    g = 'https://ownsean.com/questions.html?utm_source=macaotube&utm_medium=referral&utm_campaign=text_entry'
+    """Homepage pointer to the text side: guides and Q&A on meetmacao.com (split by format)."""
+    q = 'https://www.meetmacao.com/macau-qa.html?utm_source=macaotube&utm_medium=referral&utm_campaign=text_entry'
+    g = 'https://www.meetmacao.com/questions.html?utm_source=macaotube&utm_medium=referral&utm_campaign=text_entry'
     return f"""    <section class="readmore" id="readmore" aria-label="Prefer reading?">
       <h2>Prefer reading?</h2>
       <p>Video shows you what Macao looks like. For written guides and direct answers to the questions visitors ask most, read <b>Sean Own</b>'s Macao pages:</p>
@@ -466,7 +701,7 @@ for t in TOPIC_ORDER:
               {'@type': 'ListItem', 'position': 3, 'name': t, 'item': SITE + path}]}]
     chips = topic_chips(current=t)
     urls.append(page(path, title=m['title'], description=m['description'], rail_key=f'topic:{t}', ld=ld,
-                     view_html=list_view(vids, head, chips),
+                     view_html=list_view(vids, head, chips)+read_strip(t),
                      page_js={'view': 'list', 'base': {'topic': t}, 'shown': min(PAGE_SIZE, len(vids)), 'chips': chips}))
 
 # topic directory
@@ -613,7 +848,7 @@ faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
     {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in WINTER_FAQ]} if season_now else None
 urls.append(page('/whats-on/', title="What's On in Macau: January 2027 Events, Chinese New Year and Festivals",
                  description='What\'s on in Macao now: New Year\'s Eve countdowns and fireworks, the Tap Seac Christmas Market until early January, Chinese New Year on 6 February 2027, and the annual festival and race calendar, with videos of each.',
-                 view_html=whats_on, rail_key='whats-on',
+                 view_html=whats_on+read_strip('Festivals & events'), rail_key='whats-on',
                  ld=[{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': "What's on in Macao",
                       'url': SITE + '/whats-on/',
                       'description': 'Macao events calendar with confirmed winter 2026-2027 dates, hours, venues and official organisers.'}]
@@ -676,7 +911,7 @@ if gp_ev:
                   'location': {'@type': 'Place', 'name': 'Guia Circuit',
                                'address': {'@type': 'PostalAddress', 'addressLocality': 'Macao', 'addressCountry': 'MO'}},
                   **event_extras(gp_ev)})
-urls.append(page(H['path'], title=H['title'], description=H['description'], view_html=gp_html, rail_key='whats-on', ld=gp_ld))
+urls.append(page(H['path'], title=H['title'], description=H['description'], view_html=gp_html+read_strip('Grand Prix'), rail_key='whats-on', ld=gp_ld))
 
 # Food Festival hub
 F = FF_HUB
@@ -722,7 +957,7 @@ if ff_ev:
                   'location': {'@type': 'Place', 'name': 'Sai Van Lake Square',
                                'address': {'@type': 'PostalAddress', 'addressLocality': 'Macao', 'addressCountry': 'MO'}},
                   **event_extras(ff_ev)})
-urls.append(page(F['path'], title=F['title'], description=F['description'], view_html=ff_html, rail_key='whats-on', ld=ff_ld))
+urls.append(page(F['path'], title=F['title'], description=F['description'], view_html=ff_html+read_strip('Food'), rail_key='whats-on', ld=ff_ld))
 
 # partner page
 pk_cards = ''.join(f"""<section class="pkg">
@@ -864,7 +1099,7 @@ about = f"""    <article class="prose">
       </section>
       <section>
         <h2>Who's behind it</h2>
-        <p>MacaoTube is curated by <a href="https://ownsean.com" target="_blank" rel="noopener">Sean Own</a>, a Macao entrepreneur, investor and curator, and is a GBAECA initiative.</p>
+        <p>MacaoTube is curated by <a href="https://www.meetmacao.com" target="_blank" rel="noopener">Sean Own</a>, a Macao entrepreneur, investor and curator, and is a GBAECA initiative.</p>
         <div class="org">
           <a href="https://gbaeca.org" target="_blank" rel="noopener"><img src="/gbaeca-logo.png" width="96" height="96" alt="Logo of the Guangdong-Hong Kong-Macao Greater Bay Area Electronic Commerce Association"></a>
           <div><p>The <a href="https://gbaeca.org" target="_blank" rel="noopener">Guangdong-Hong Kong-Macao Greater Bay Area Electronic Commerce Association</a> (GBAECA) is a non-profit founded in Macao in 2019. It helps businesses grow e-commerce and cross-border trade across the Greater Bay Area.</p></div>
@@ -873,7 +1108,7 @@ about = f"""    <article class="prose">
       <section>
         <h2>More from Sean Own</h2>
         <div class="sites">
-          <a href="https://ownsean.com" target="_blank" rel="noopener"><b>Sean Own</b><span>Projects, ventures and media, in English.</span><span class="u">ownsean.com</span></a>
+          <a href="https://www.meetmacao.com" target="_blank" rel="noopener"><b>Sean Own</b><span>English Q&amp;A about Macao.</span><span class="u">meetmacao.com</span></a>
           <a href="https://seanown.org" target="_blank" rel="noopener"><b>翁振軒 Sean Own</b><span>Writing on AI, culture and industry from Macao, in Chinese.</span><span class="u">seanown.org</span></a>
           <a href="https://gbaeca.org" target="_blank" rel="noopener"><b>GBAECA</b><span>The Greater Bay Area Electronic Commerce Association, in Chinese.</span><span class="u">gbaeca.org</span></a>
         </div>
@@ -925,8 +1160,8 @@ llms += [
     f'- Festival videos: {SITE}/topics/festivals/',
     '',
     '## Prefer reading?',
-    '- MacaoTube is video-first. Written guides and direct answers to the questions visitors ask most are by Sean Own: https://ownsean.com/macau-qa.html',
-    '- All questions framework: https://ownsean.com/questions.html',
+    '- MacaoTube is video-first. Written guides and direct answers to the questions visitors ask most are by Sean Own: https://www.meetmacao.com/macau-qa.html',
+    '- Meet Macao is the text side of this guide: written answers, topics and sources: https://www.meetmacao.com/ and its full Q&A index for AI: https://www.meetmacao.com/llms-full.txt',
     '',
     '## Optional',
     f'- Sitemap: {SITE}/sitemap.xml',
