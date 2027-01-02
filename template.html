@@ -398,7 +398,7 @@ if (PAGE.view === 'list' || PAGE.view === 'later') {
   const FILTERS = {
     date: { label: 'Upload date', opts: [['', 'Any time'], ['year', 'Past year'], ['2020s', '2020s'], ['2010s', '2010s'], ['older', 'Before 2010']] },
     dur:  { label: 'Duration', opts: [['', 'Any length'], ['s', 'Under 4 minutes'], ['m', '4–20 minutes'], ['l', '20–60 minutes'], ['xl', 'Over 1 hour']] },
-    lang: { label: 'Language', opts: [['', 'Any language'], ['English', 'English'], ['Chinese', '中文'], ['Portuguese', 'Português']] },
+    lang: { label: 'Language', opts: [['', 'Any language'], ['English', 'English'], ['Chinese', 'Chinese'], ['Portuguese', 'Portuguese']] },
     sort: { label: 'Sort by', opts: [['top', 'English first, most viewed'], ['views', 'Most viewed, any language'], ['new', 'Upload date'], ['old', 'Oldest first']] },
   };
   const ORDER = ['date', 'dur', 'lang', 'sort'];
@@ -453,7 +453,7 @@ if (PAGE.view === 'list' || PAGE.view === 'later') {
     const img = `https://i.ytimg.com/vi/${v.id}/${v.short ? 'hqdefault' : 'mqdefault'}.jpg`;
     const saved = later.has(v.id);
     const bo = '';
-    const lang = v.lang === 'Chinese' ? '<span class="lang">中文</span>' : v.lang === 'Portuguese' ? '<span class="lang">PT</span>' : '';
+    const lang = v.lang === 'Chinese' ? '<span class="lang">Chinese</span>' : v.lang === 'Portuguese' ? '<span class="lang">PT</span>' : '';
     return `<article class="card">
       <a class="thumb" href="${href}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
         <img src="${img}" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.remove()">
