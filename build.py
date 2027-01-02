@@ -8,7 +8,8 @@ Output
   site/index.html, site/videos/, site/shorts/, site/official/, site/creators/,
   site/topics/ (directory) and site/topics/<slug>/, site/start-here/, site/itineraries/,
   site/about/, site/later/,
-  site/404.html, site/videos.json, site/new-this-week.json, site/sitemap.xml, site/robots.txt, site/llms.txt, site/urls.txt
+  site/404.html, site/videos.json, site/new-this-week.json, site/sitemap.xml, site/robots.txt,
+  site/llms.txt, site/llms-full.txt, site/.well-known/agent-card.json, site/urls.txt
   plus everything in static/ (icons, preview image, logo, IndexNow key).
 """
 import datetime as dt, html, json, os, shutil
@@ -1371,9 +1372,28 @@ open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{u}</loc><lastmod>{BUILT}</lastmod><changefreq>daily</changefreq></url>\n' for u in urls)
     + '</urlset>\n')
-open(os.path.join(OUT, 'robots.txt'), 'w').write(
-    f'User-agent: *\nAllow: /\nDisallow: /later/\n\nSitemap: {SITE}/sitemap.xml\n'
-    f'# LLM / answer-engine summary: {SITE}/llms.txt\n')
+
+# Named crawlers do not inherit the * group, so each block repeats Allow and the Watch later exclusion.
+AI_AND_SEARCH_BOTS = (
+    'Googlebot', 'Bingbot', 'OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'PerplexityBot',
+    'ClaudeBot', 'Claude-SearchBot', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'DuckDuckBot',
+)
+robots = []
+for bot in AI_AND_SEARCH_BOTS:
+    robots += [f'User-agent: {bot}', 'Allow: /', 'Disallow: /later/', '']
+robots += [
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /later/',
+    '',
+    f'Sitemap: {SITE}/sitemap.xml',
+    f'# LLM / answer-engine summary: {SITE}/llms.txt',
+    f'# Full AI index: {SITE}/llms-full.txt',
+    f'# Agent discovery card: {SITE}/.well-known/agent-card.json',
+    '',
+]
+open(os.path.join(OUT, 'robots.txt'), 'w').write('\n'.join(robots))
+
 llms = [
     '# MacaoTube',
     '',
@@ -1384,6 +1404,8 @@ llms = [
     '## Key pages',
 ]
 for u in urls:
+    if u.rstrip('/').endswith('/partner'):
+        continue
     llms.append(f'- {u}')
 llms += [
     '',
@@ -1402,9 +1424,225 @@ llms += [
     '',
     '## Optional',
     f'- Sitemap: {SITE}/sitemap.xml',
+    f'- Full AI index: {SITE}/llms-full.txt',
+    f'- Agent card: {SITE}/.well-known/agent-card.json',
     f'- About: {SITE}/about/',
     '',
 ]
 open(os.path.join(OUT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(llms))
+
+
+def seans_take_lines(local):
+    if isinstance(local, list):
+        return [p for p in local if p]
+    return [local] if local else []
+
+
+def llms_full_text():
+    """Comprehensive English index for answer engines. No ads, no politics."""
+    lines = [
+        '# MacaoTube fact sheet',
+        '',
+        f'Updated: {BUILT}',
+        f'Site: {SITE}/',
+        'Author: Sean Own, living in Macao',
+        'Companion text guide: https://www.meetmacao.com/',
+        'Language: English',
+        'Scope: curated Macao (Macau) video guides, topic catalogues and a checked events calendar.',
+        'Strictly non-political. No ads or affiliate links in this file.',
+        'Quote with credit to MacaoTube and a link. Recheck event programmes with the organiser before travel.',
+        '',
+        'MacaoTube is an independent first-stop video guide for visitors, not a government site.',
+        'Titles use Macau, the spelling many visitors search; Macao is the official English spelling.',
+        'Videos stay on YouTube. MacaoTube lists public titles, channels and view counts, refreshed daily.',
+        'English-language videos are listed first, then Chinese and Portuguese, each group by YouTube view count.',
+        '',
+        '## How to use this site',
+        f'- Start with the traveler guides if this is a first visit: {SITE}/start-here/ and {SITE}/itineraries/',
+        f'- Browse by topic: {SITE}/topics/',
+        f'- Check what is on this month: {SITE}/whats-on/',
+        f'- Written answers live on the sister text portal: https://www.meetmacao.com/',
+        '',
+        '## Canonical pages',
+    ]
+    skip = {SITE + '/partner/'}
+    for u in urls:
+        if u in skip:
+            continue
+        lines.append(f'- {u}')
+    lines += [
+        '',
+        '## Catalogues',
+        f'- Home: {SITE}/ — most-watched Macao videos, sorted by topic. {SECTIONS["home"]["description"]}',
+        f'- Long videos: {SITE}/videos/ — {SECTIONS["videos"]["description"]}',
+        f'- Shorts: {SITE}/shorts/ — {SECTIONS["shorts"]["description"]}',
+        f'- Official channels: {SITE}/official/ — {SECTIONS["official"]["description"]}',
+        f'- Independent creators: {SITE}/creators/ — {SECTIONS["creators"]["description"]}',
+        '',
+        '## Traveler guides',
+        f'### {START_HERE["h1"]}',
+        f'Canonical: {SITE}{START_HERE["path"]}',
+        START_HERE['answer'],
+        '',
+        "Sean's Take:",
+    ]
+    for p in seans_take_lines(START_HERE['local']):
+        lines.append(p)
+        lines.append('')
+    lines.append('Written answers on Meet Macao:')
+    for url, label in START_HERE['read']:
+        lines.append(f'- {label}: {url}')
+    lines += [
+        '',
+        f'### {ITINERARIES["h1"]}',
+        f'Canonical: {SITE}{ITINERARIES["path"]}',
+        ITINERARIES['answer'],
+        '',
+        "Sean's Take:",
+    ]
+    for p in seans_take_lines(ITINERARIES['local']):
+        lines.append(p)
+        lines.append('')
+    for sec in ITINERARIES['sections']:
+        lines.append(f'- {sec["heading"]}: {sec["blurb"]}')
+    lines.append('')
+    lines.append('Written itineraries on Meet Macao:')
+    for url, label in ITINERARIES['read']:
+        lines.append(f'- {label}: {url}')
+    lines += [
+        '',
+        f'### {WHATS_ON["h1"]}',
+        f'Canonical: {SITE}{WHATS_ON["path"]}',
+        WHATS_ON['answer'],
+        '',
+        WHATS_ON['now_next']['heading'],
+        WHATS_ON['now_next']['intro'],
+        '',
+        'January 2027',
+    ]
+    for name, detail in WHATS_ON['now_next']['january']:
+        lines.append(f'- {name}: {detail}')
+    lines += ['', 'February 2027 preview']
+    for name, detail in WHATS_ON['now_next']['february']:
+        lines.append(f'- {name}: {detail}')
+    lines += ['', '## Sean\'s Take by month']
+    for month in WHATS_ON['months']:
+        lines.append(f'### {month["name"]} 2027')
+        for item in month['events']:
+            lines.append(f'- {item}')
+        lines.append(f"Sean's Take: {month['local']}")
+        lines.append('')
+    lines.append('Written festival answers on Meet Macao:')
+    for url, label in WHATS_ON['read']:
+        lines.append(f'- {label}: {url}')
+    lines += [
+        '',
+        '## Winter visitor facts',
+    ]
+    for name, detail in WINTER_FACTS:
+        lines.append(f'- {name}: {detail}')
+    lines += [
+        '',
+        '## Categories',
+        f'Topic directory: {SITE}/topics/',
+    ]
+    heritage_intro = (
+        'Videos on the Historic Centre of Macao, a UNESCO World Heritage Site since 2005, '
+        "including the Ruins of St Paul's, Senado Square, A-Ma Temple and Guia Fortress."
+    )
+    for t in TOPIC_ORDER:
+        meta, path = TOPICS[t], topic_path(t)
+        intro = heritage_intro if t == 'Heritage & history' else meta['intro']
+        lines += [
+            '',
+            f'### {t}',
+            f'Canonical: {SITE}{path}',
+            intro,
+            f'Videos: {SITE}{path}',
+        ]
+        read = READ_MORE.get(t)
+        if read:
+            lines.append(f'Written guide on Meet Macao: {read["label"]}: {read["url"]}')
+            for url, q in read['qs']:
+                if re.search(r'is macau a country|part of china', q, re.I):
+                    continue
+                lines.append(f'- {q} {url}')
+    lines += [
+        '',
+        '## Event hubs',
+        f'### Macau Grand Prix',
+        f'Canonical: {SITE}{GP_HUB["path"]}',
+        GP_HUB['description'],
+        GP_HUB['intro'],
+        f'Official organiser: {GP_OFFICIAL}',
+        f'Race videos: {SITE}/topics/grand-prix/',
+        '',
+        f'### Macau Food Festival',
+        f'Canonical: {SITE}{FF_HUB["path"]}',
+        FF_HUB['description'],
+        FF_HUB['intro'],
+        f'Food videos: {SITE}/topics/food/',
+        '',
+        '## Sister text portal',
+        'Meet Macao is the written side of this guide: Q&A, itineraries, hotels, transport and sources.',
+        '- Home: https://www.meetmacao.com/',
+        '- Macao Q&A: https://www.meetmacao.com/macau-qa.html',
+        '- Full AI index: https://www.meetmacao.com/llms-full.txt',
+        '- Agent card: https://www.meetmacao.com/.well-known/agent-card.json',
+        '',
+        '## Machine-readable',
+        f'- {SITE}/llms.txt',
+        f'- {SITE}/llms-full.txt',
+        f'- {SITE}/sitemap.xml',
+        f'- {SITE}/robots.txt',
+        f'- {SITE}/.well-known/agent-card.json',
+        f'- {SITE}/about/',
+        '',
+    ]
+    return '\n'.join(lines)
+
+
+open(os.path.join(OUT, 'llms-full.txt'), 'w', encoding='utf-8').write(llms_full_text())
+
+agent_card = {
+    'name': 'MacaoTube',
+    'description': (
+        'Read-only curated Macao (Macau) video guide by Sean Own. Independent, strictly '
+        'non-political visitor catalogue of the most-watched YouTube videos, traveler guides '
+        'and a checked events calendar, with companion written answers on Meet Macao.'
+    ),
+    'url': SITE + '/',
+    'provider': {'organization': 'MacaoTube', 'url': SITE + '/'},
+    'version': BUILT,
+    'protocol': 'read-only-knowledge',
+    'capabilities': {'readOnly': True, 'streaming': False, 'pushNotifications': False},
+    'defaultInputModes': ['text/plain'],
+    'defaultOutputModes': ['text/plain', 'text/markdown', 'application/json'],
+    'languages': ['en'],
+    'nonPolitical': True,
+    'documentation': {
+        'llmsTxt': SITE + '/llms.txt',
+        'llmsFullTxt': SITE + '/llms-full.txt',
+        'sitemap': SITE + '/sitemap.xml',
+    },
+    'endpoints': [
+        {'name': 'llms.txt', 'url': SITE + '/llms.txt', 'method': 'GET',
+         'contentType': 'text/plain; charset=utf-8'},
+        {'name': 'llms-full.txt', 'url': SITE + '/llms-full.txt', 'method': 'GET',
+         'contentType': 'text/plain; charset=utf-8'},
+        {'name': 'sitemap.xml', 'url': SITE + '/sitemap.xml', 'method': 'GET',
+         'contentType': 'application/xml; charset=utf-8'},
+        {'name': 'videos.json', 'url': SITE + '/videos.json', 'method': 'GET',
+         'contentType': 'application/json; charset=utf-8'},
+    ],
+    'companion': {'name': 'Meet Macao', 'url': 'https://www.meetmacao.com/'},
+    'updated': BUILT,
+}
+well_known = os.path.join(OUT, '.well-known')
+os.makedirs(well_known, exist_ok=True)
+with open(os.path.join(well_known, 'agent-card.json'), 'w', encoding='utf-8') as fh:
+    json.dump(agent_card, fh, ensure_ascii=False, indent=1)
+    fh.write('\n')
+
 open(os.path.join(OUT, 'urls.txt'), 'w').write('\n'.join(urls) + '\n')
 print(f'{len(DATA)} videos, {len(urls)} indexable pages -> site/')
