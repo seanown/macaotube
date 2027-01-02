@@ -212,10 +212,233 @@ EVENTS = [
      'free': True, 'source': 'https://www.gov.mo/en/news/372814'},
     {'name': '74th Macau Grand Prix', 'when': 'Usually mid-to-late November', 'sort': '2027-11-18',
      'where': 'Guia Circuit',
-     'what': 'Next year’s edition of the street race.',
-     'link': '/topics/grand-prix/', 'organizer': ('Macau Grand Prix Committee', 'https://www.macau.grandprix.gov.mo'),
+     'what': 'The 74th Macau Grand Prix is expected in November 2027. The organiser has not confirmed the dates yet.',
+     'link': '/grand-prix/', 'organizer': ('Macau Grand Prix Committee', 'https://www.macau.grandprix.gov.mo'),
      'tickets': 'https://www.macau.grandprix.gov.mo', 'source': 'https://51gt3.com'},
 ]
+
+
+def meetmacao(url, campaign):
+    sep = '&' if '?' in url else '?'
+    return f'{url}{sep}utm_source=macaotube&utm_medium=referral&utm_campaign={campaign}'
+
+
+# Traveler guide pages. Direct answers are written so search and AI systems can quote them.
+START_HERE = {
+    'path': '/start-here/',
+    'title': 'First Time in Macao? Start Here: Ferries, Money and Practical Tips',
+    'h1': 'First Time in Macao? Start Here',
+    'description': 'A first-timer video guide to Macao: how to get here from Hong Kong, HKD and patacas, free resort shuttles, and the sights most visitors see first.',
+    'answer': ('Macao is a compact city on China\'s south coast, about an hour from Hong Kong by ferry or bridge bus. '
+               'First-time visitors usually walk the UNESCO Historic Centre, try Macanese food and egg tarts, and get around on free resort shuttles, buses or taxis. '
+               'Bring your passport, because Hong Kong and Macao are separate borders.'),
+    'local': [
+        'If you are coming from Hong Kong, pick the arrival point before you pick the ticket. Ferries from Sheung Wan take about an hour: Outer Harbour is the peninsula terminal, closer to the Historic Centre, and Taipa is the practical choice for many Cotai hotels. The Hong Kong-Zhuhai-Macao Bridge bus is the other common route; it arrives at Macao Port, not in the old town. Carry your passport. This is a real border.',
+        'Macao uses the pataca (MOP). Hong Kong dollars are widely accepted, often at a simple one-to-one checkout convention, but that is not the official rate: the pataca is linked at HK$1 to MOP 1.03. Change may come back in patacas. Keep some MOP for buses and small shops.',
+        'The big resorts run free shuttle buses between hotels, the airport and the ferry terminals. You do not need to gamble to ride them. They will not replace walking the old town, and a taxi is the practical way to cross between Cotai and the peninsula. Casino floors are 21+; lobbies, shops and restaurants are open to everyone.',
+        'The usual first-timer mistakes are landing at the wrong ferry terminal, assuming Cotai is a short walk from Senado Square, and forgetting to leave time for immigration. Check the terminal on your booking, then start with the old city if this is your first day.',
+    ],
+    'sections': [
+        {'heading': 'Getting to Macao from Hong Kong',
+         'blurb': 'Ferry rides, the bridge bus, and what the crossing actually looks like.',
+         'ids': ['gdqxqxGbTzM', 'whYBITIHTpU', 'xmUDdFgfXTY', 'emjI3ytqDPY', '6Mr2O2hgBQU', 'tZxu5MddyKg'],
+         'fallback': r'ferry|hong kong to macau|hong kong to macao|hzmb|bridge bus'},
+        {'heading': 'Getting Around & Money Tips',
+         'blurb': 'Free resort shuttles, local buses and the practical money questions first-timers ask.',
+         'ids': ['ouJ2c5VD5dc', 'OGxQgqKXmyY', 'meum_dtsYjM', '0yYFHTyW79M', 'bNGcuBxaqKA', 'CdZ50qCuy-4'],
+         'fallback': r'free shuttle|getting around|travel tips|how expensive'},
+        {'heading': 'First-Timer Highlights & Practical Tips',
+         'blurb': 'The old town, a first walk through the sights, and the clips people watch before they go.',
+         'ids': ['0gVjKW3xUOg', 'V0Ehlo1QG7I', 'Ham0cx8gS9s', 'xnybGgcArSU', '72OvShkMqFs', 'm3dtYSxZo14'],
+         'fallback': r'first time|things to know|historic cent|senado|ruins of st|travel guide'},
+    ],
+    'read': [
+        ('https://www.meetmacao.com/macau-qa/hong-kong-macau-ferry-time.html', 'How long does the ferry from Hong Kong to Macau take?'),
+        ('https://www.meetmacao.com/macau-qa/macau-currency.html', 'What currency does Macau use? Is the pataca the same as HKD?'),
+        ('https://www.meetmacao.com/macau-qa/macau-visa-free-countries.html', 'Which countries can visit Macau without a visa?'),
+        ('https://www.meetmacao.com/macau-qa/macau-esim-local-sim.html', 'Can I use an eSIM in Macau, or should I buy a local SIM?'),
+        ('https://www.meetmacao.com/where-to-stay.html', 'Where to stay in Macao'),
+    ],
+    'campaign': 'start_here',
+}
+
+ITINERARIES = {
+    'path': '/itineraries/',
+    'title': 'Macao in 1, 2 & 3 Days: Video Itineraries for First-Time Visitors',
+    'h1': 'Macao in 1, 2 & 3 Days — Video Itineraries',
+    'description': 'Video itineraries for one, two and three days in Macao: the Historic Centre, Cotai and shows, then Coloane, food walks and quieter streets.',
+    'answer': ('One day in Macao covers the Historic Centre and the peninsula. Two days add Cotai, the big resorts and an evening show. '
+               'Three days leave time for Coloane, a local food walk and quieter streets. Use the videos below to picture each pace, then open the matching Meet Macao itinerary if you prefer a written plan.'),
+    'local': ('If you only have one day, stay on the peninsula: A-Ma Temple, Senado Square, the Ruins of St Paul\'s and a proper lunch. '
+              'A second day is when Cotai makes sense, with the resort walkways and a show such as the House of Dancing Water. '
+              'On a third day, slow down in Coloane, follow an egg-tart and street-food walk, and leave room for a quieter lane or a hillside view. Wear comfortable shoes: the old city is hills and steps.'),
+    'sections': [
+        {'heading': '1 Day: Historic Centre & Peninsula',
+         'blurb': 'A first day on the peninsula, from the ferry or bridge through the old town.',
+         'ids': ['NfR_cGjNbME', '6Mr2O2hgBQU', 'xmUDdFgfXTY', 'Ham0cx8gS9s', 'xnybGgcArSU', '72OvShkMqFs'],
+         'fallback': r'one day|1[- ]day|day trip|historic cent|senado|ruins of st'},
+        {'heading': '2 Days: Adding Cotai & Shows',
+         'blurb': 'A second day for Cotai, the resorts and an evening show.',
+         'ids': ['ClOzj6WBDMY', '4p6Zqcv22xE', 'GKtWhiz85EM', 'OIaYOjg9vrw', 'BTAo52FQxDk', 'APbzYIKsDjA'],
+         'fallback': r'2 days|two days|dancing water|cotai strip'},
+        {'heading': '3 Days: Coloane, Food Walks & Hidden Gems',
+         'blurb': 'A slower third day for Coloane, egg tarts, street food and the quieter side of Macao.',
+         'ids': ['eZ3nWhT7f9A', 'xXudB1bKpgY', 'iP4brwFJgNk', 'Qf5YQN7bq1k', 'YHTWU4nhSIU', 'urPBN6XhAYc'],
+         'fallback': r'3 days|three days|coloane|street food|egg tart|hidden'},
+    ],
+    'read': [
+        ('https://www.meetmacao.com/itineraries/macao-in-1-day.html', 'Macao in 1 Day'),
+        ('https://www.meetmacao.com/itineraries/macao-in-2-days.html', 'Macao in 2 Days'),
+        ('https://www.meetmacao.com/itineraries/macao-in-3-days.html', 'Macao in 3 Days'),
+        ('https://www.meetmacao.com/itineraries/world-heritage-walk.html', 'World Heritage Walk'),
+        ('https://www.meetmacao.com/itineraries/egg-tart-and-street-food-crawl.html', 'Egg Tart & Street Food Crawl'),
+    ],
+    'campaign': 'video_itineraries',
+}
+
+
+# Year-round What's on calendar. Confirmed 2027 dates are labelled as confirmed.
+# Unannounced parade, fireworks, Grand Prix and Food Festival dates stay TBA.
+WHATS_ON = {
+    'path': '/whats-on/',
+    'title': 'Macao 12-Month Event Calendar & What\'s On (2027)',
+    'h1': 'Macao 12-Month Event Calendar & What\'s On (2027)',
+    'description': 'A year-round Macao events calendar for 2027: Light Up Macao, Chinese New Year, temple feasts, dragon boat races, fireworks, the Grand Prix and the Food Festival, with videos for each month.',
+    'answer': ('Macao hosts festivals, cultural parades, food events, fireworks and motorsport in every month of the year. '
+               'Winter brings Light Up Macao and Chinese New Year, spring adds temple feasts, summer has dragon boat races, '
+               'and autumn brings fireworks, the Music Festival, the Grand Prix and the Food Festival. '
+               'Check organisers first, because some 2027 dates are still unannounced.'),
+    'now_next': {
+        'heading': 'Now & Next: January & February 2027',
+        'intro': 'Confirmed January listings from the Macao Government Tourism Office, plus a February preview. Chinese New Year parade and fireworks dates for 2027 have not been announced.',
+        'january': [
+            ('Light Up Macao 2026 finale', 'Through 10 January 2027. Free light installations, 6:00 PM to 10:00 PM, across Nam Van, the Northern District, NAPE, ZAPE and Barra. MGTO listing.'),
+            ('Luminescent Night at Travessa do Armazém Velho', 'Through 10 January 2027. Street installations, workshops and a themed market in the old town around Rua dos Ervanários. Free admission. MGTO listing.'),
+            ('Sinulog Festival Macau 2027', '17 January 2027, parade at 2:00 PM from Praça da Amizade. Free admission. MGTO listing.'),
+            ('Marvelous Macao', 'Original comedy drama at Dom Pedro V Theatre on selected dates through 14 February 2027. Performed in Mandarin. Tickets from MOP 240.'),
+        ],
+        'february': [
+            ('Chinese New Year 2027', 'Lunar New Year falls on 6 February 2027, with public holidays from 6 to 8 February. Expect dragon dances, a golden dragon parade, float parades and fireworks or drone shows. Exact 2027 MGTO parade and fireworks dates are still to be announced; do not reuse 2026 dates.'),
+        ],
+    },
+    'months': [
+        {'id': 'jan', 'name': 'January',
+         'events': [
+             'Light Up Macao 2026 finale, confirmed through 10 January 2027.',
+             'Sinulog Festival Macau, confirmed 17 January 2027.',
+             'Winter exhibitions and concerts, including Marvelous Macao on selected dates.',
+         ],
+         'local': 'Early January is still light-festival season, so evenings are the point of the visit. Book Marvelous Macao ahead if a theatre night matters, and leave the last Light Up weekend unhurried.',
+         'ids': ['YppQgmfIfss', 'oN4xdi2XaLc', 'ExP3Noawm4I'],
+         'fallback': r'light up macao|light up macau|christmas lights|sinulog'},
+        {'id': 'feb', 'name': 'February',
+         'events': [
+             'Chinese New Year 2027: public holidays 6–8 February. Parade, float and fireworks dates TBA by MGTO.',
+             'Traditional dragon dance, floats and fireworks usually fill the first half of the month.',
+             'Marvelous Macao continues on selected dates through 14 February 2027.',
+         ],
+         'local': 'Chinese New Year is festive and crowded. Book hotels and the meals you care about early, and treat any parade timetable as provisional until MGTO publishes the 2027 programme.',
+         'ids': ['GApG3xa4elE', '_gcaETOQXcU', 'M8-3UoVkCGA'],
+         'fallback': r'chinese new year|lunar new year|golden dragon'},
+        {'id': 'mar', 'name': 'March',
+         'events': [
+             'International Cities of Gastronomy Fest, Macao: 12–21 March 2027 on MGTO\'s 2027 calendar. Confirm the venue and programme with MGTO.',
+             'Macao International Parade, organised by the Cultural Affairs Bureau, usually late March. 2027 date TBA.',
+             'Feast of the God Tou Tei, traditionally the second day of the second lunar month.',
+             'Easter 2027 falls on 26–27 March.',
+         ],
+         'local': 'March is a good month for food and street festivals, but Easter weekend can fill hotels. Check the parade route only after ICM publishes it.',
+         'ids': ['PkRuq0V1_p4', 'PPvi5O5kIKA', 'Ham0cx8gS9s'],
+         'fallback': r'gastronomy fest|international parade|historic cent'},
+        {'id': 'apr', 'name': 'April',
+         'events': [
+             '15th Macao International Travel (Industry) Expo, 23–25 April 2027, Cotai Expo at The Venetian Macao.',
+             'Ching Ming Festival, 5 April 2027.',
+             'Feast of Pak Tai, usually April.',
+             'A-Ma\'s traditional birthday falls on 29 April 2027; ceremony details TBA.',
+         ],
+         'local': 'April is milder walking weather. If you are in town for A-Ma\'s birthday, start at the Barra temple early, before the lanes fill.',
+         'ids': ['-pV7N5tdFq8', '1kjioXGc98E', 'ag95yOwXsgI'],
+         'fallback': r'a-ma|ama temple|pak tai|travel expo|mite'},
+        {'id': 'may', 'name': 'May',
+         'events': [
+             'Macao Arts Festival, usually May to June. 2027 dates TBA.',
+             'Procession of Our Lady of Fátima, usually May.',
+             'Buddha\'s Birthday and the Feast of the Drunken Dragon, 13 May 2027.',
+             'Tam Kong Festival, usually the same season as the Drunken Dragon feast.',
+         ],
+         'local': 'May mixes theatre with neighbourhood feasts. The Drunken Dragon procession is a local ritual, not a ticketed show: watch from the pavement and leave space for the fishmongers.',
+         'ids': ['TgYl3b8hl-w', 'OoYEdzXo7dY', '-pV7N5tdFq8'],
+         'fallback': r'arts festival|drunken dragon|fatima|a-ma'},
+        {'id': 'jun', 'name': 'June',
+         'events': [
+             'Tun Ng (Dragon Boat) Festival, 9 June 2027.',
+             'Macao International Dragon Boat Races, usually around the festival. 2027 race dates TBA.',
+         ],
+         'local': 'June is hot and humid. Watch the races from Nam Van in the morning if you can, and keep the afternoon for an indoor museum or a long lunch.',
+         'ids': ['cfzAD5XOAbE', 'EJeNYiuYP1Q', '3gDpAD0tbmw'],
+         'fallback': r'dragon boat'},
+        {'id': 'jul', 'name': 'July',
+         'events': [
+             'Feast of Na Tcha, usually July.',
+             'Summer indoor shows and family exhibitions at the resorts and museums.',
+         ],
+         'local': 'July is peak heat. Plan outdoor walks for early morning, and use Cotai\'s indoor streets and museums when the afternoon turns sticky.',
+         'ids': ['8OyBzkNLhBo', 'buq4D1jEd5w', 'y1DSwndFLQQ'],
+         'fallback': r'family|science center|macau at night|na tcha'},
+        {'id': 'aug', 'name': 'August',
+         'events': [
+             'Feast of Kuan Tai, usually August.',
+             'Qixi, the Feast of Maidens, usually August.',
+             'Hungry Ghosts Festival, usually August.',
+         ],
+         'local': 'August is festival weather rather than sightseeing weather. Keep plans flexible, carry water, and treat temple visits as short stops rather than a full walking day.',
+         'ids': ['-pV7N5tdFq8', 'UrMYALuah5g', 'Ham0cx8gS9s'],
+         'fallback': r'temple|historic cent|macau at night'},
+        {'id': 'sep', 'name': 'September',
+         'events': [
+             'Macao International Fireworks Display Contest, usually mid-September to early October. 2027 nights TBA.',
+             'Mid-Autumn Festival, 15 September 2027; 16 September is a public holiday.',
+             'World Tourism Day, usually 27 September.',
+         ],
+         'local': 'Fireworks nights draw crowds to the Macau Tower waterfront. Arrive early if you want a rail spot, and check MGTO for the confirmed 2027 nights before you book.',
+         'ids': ['xRa8WIkNHmg', 'B-RSQn_wiMg', 'RXJPu0-s0no'],
+         'fallback': r'fireworks|mid-autumn|mid autumn'},
+        {'id': 'oct', 'name': 'October',
+         'events': [
+             'Fireworks Contest finale, usually early October. 2027 date TBA.',
+             'Macao International Music Festival, usually October to November. 2027 programme TBA.',
+             'Chung Yeung Festival, 8 October 2027.',
+             'Lusofonia Festival, usually late October.',
+         ],
+         'local': 'October is one of the easier months to walk the city. If a concert matters, wait for ICM\'s programme rather than assuming last year\'s dates.',
+         'ids': ['w6FpOYlizvo', 'xRa8WIkNHmg', 'dtFCn7AnJ3o'],
+         'fallback': r'music festival|fireworks|lusofonia'},
+        {'id': 'nov', 'name': 'November',
+         'events': [
+             '74th Macau Grand Prix: expected in November 2027. Exact dates TBA; traditionally mid-to-late November.',
+             'Macau Food Festival: expected in November 2027. Exact dates TBA.',
+         ],
+         'local': 'Race week fills hotels and pushes prices up. If you want the Grand Prix or the Food Festival, book as soon as dates are confirmed, and use the peninsula early before the streets close.',
+         'ids': ['Bgxe0vPCU9o', 'FJIcEnI0_Yk', '-hpukqTK4yk'],
+         'fallback': r'grand prix|food festival'},
+        {'id': 'dec', 'name': 'December',
+         'events': [
+             'Light Up Macao usually starts in December and runs into January. 2027 dates TBA.',
+             'Christmas markets and winter displays, including the Tap Seac Square Christmas Market in recent years.',
+             'Winter Solstice, 22 December 2027.',
+         ],
+         'local': 'December evenings are for lights, not a packed sightseeing list. Pick one light trail and one market, and leave the rest of the night for dinner.',
+         'ids': ['ExP3Noawm4I', 'z8rUt9uDoqw', 'YppQgmfIfss'],
+         'fallback': r'christmas|light up macao|winter'},
+    ],
+    'read': [
+        ('https://www.meetmacao.com/macau-qa/macau-chinese-new-year.html', 'When is Chinese New Year in Macau, and is it a good time to visit?'),
+        ('https://www.meetmacao.com/macau-qa/macau-grand-prix-tickets.html', 'How can I watch the Macau Grand Prix? Tickets and best viewing spots'),
+        ('https://www.meetmacao.com/macau-qa/topic-festivals.html', 'What\'s on in Macao'),
+    ],
+    'campaign': 'calendar_whats_on',
+}
 
 
 # Seasonal listings sit beside the annual calendar so a winter (or later season)

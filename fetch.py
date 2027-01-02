@@ -23,6 +23,7 @@ Files
 """
 import json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
+from rerank import news_off_topic
 
 KEY = os.environ.get('YT_KEY') or sys.exit('Set YT_KEY to your YouTube Data API key.')
 API = 'https://www.googleapis.com/youtube/v3/'
@@ -171,6 +172,9 @@ def main():
                 text = sn['title'] + ' ' + sn.get('description', '')[:500] + ' ' + ' '.join(sn.get('tags', []))
                 lang = (sn.get('defaultAudioLanguage') or sn.get('defaultLanguage') or '').lower()
                 if not MACAU.search(text) or (lang and not lang.startswith('en')):
+                    seen[v['id']]['rejected'] = True
+                    continue
+                if news_off_topic(sn['title'], sn.get('channelTitle', ''), sn.get('description', '')):
                     seen[v['id']]['rejected'] = True
                     continue
                 seen[v['id']].pop('pending', None)
