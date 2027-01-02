@@ -16,7 +16,7 @@ import re
 from datetime import timezone
 from pages import (SITE, NAME, TOPICS, SECTIONS, EVENTS, SEASON, SEASONAL_EVENTS, WINTER_FACTS, WINTER_FAQ,
                    PACKAGES, PARTNER_EMAIL, SPONSORS, SOCIAL, GP_HUB, GP_OFFICIAL, FF_HUB, topic_path,
-                   START_HERE, ITINERARIES, meetmacao)
+                   START_HERE, ITINERARIES, WHATS_ON, meetmacao)
 from rerank import IN_TITLE, SPAM, OFF_TOPIC, CULTURE, GP, CJK, LATIN_WORD, topic as classify_topic, news_off_topic
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -663,19 +663,22 @@ def guides_html():
       <div class="guide-grid">
         <a class="guide-card" href="/start-here/"><b>First time in Macao? Start here</b><span>Ferries from Hong Kong, patacas and Hong Kong dollars, free resort shuttles, and the practical tips first-timers need.</span></a>
         <a class="guide-card" href="/itineraries/"><b>Macao in 1, 2 &amp; 3 days</b><span>Video itineraries for one day on the peninsula, two days with Cotai, and three days with Coloane and food walks.</span></a>
+        <a class="guide-card" href="/whats-on/"><b>12-month calendar</b><span>What's on in Macao through 2027: festivals, food events, fireworks, temple feasts and the Grand Prix, month by month.</span></a>
       </div>
     </section>
 """
 
 
-def curated_videos(ids, fallback='', n=6, used=None):
+def curated_videos(ids, fallback='', n=6, used=None, allow_short=False):
     """Keep curated IDs that are still in the ranked catalogue, then fill from a title pattern."""
     used = used if used is not None else set()
     by_id = {v['id']: v for v in DATA}
     out = []
     for vid in ids:
         v = by_id.get(vid)
-        if v and v['id'] not in used:
+        if v and v['id'] not in used and (allow_short or not v['short']):
+            if news_off_topic(v['title'], v.get('channel', '')):
+                continue
             out.append(v)
             used.add(v['id'])
         if len(out) >= n:
@@ -683,7 +686,7 @@ def curated_videos(ids, fallback='', n=6, used=None):
     if fallback:
         rx = re.compile(fallback, re.I)
         for v in DATA:
-            if v['id'] in used or v['short'] or v.get('lang') != 'English':
+            if v['id'] in used or (v['short'] and not allow_short) or v.get('lang') != 'English':
                 continue
             if news_off_topic(v['title'], v.get('channel', '')):
                 continue
@@ -980,49 +983,74 @@ def event_extras(e):
     return x
 
 
-# what's on
-evs = upcoming()
-season_now = [e for e in evs if e.get('season') == SEASON['id']]
-annual_now = [e for e in evs if not e.get('season')]
-ev_ld = [event_schema(e) for e in evs if 'start' in e]
-season_html = ''
-if season_now:
-    facts = ''.join(f'<div><dt>{E(k)}</dt><dd>{E(val)}</dd></div>' for k, val in WINTER_FACTS)
-    faq_html = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in WINTER_FAQ)
-    season_html = (
-        f'    <section class="season" id="winter-2026-27">\n'
-        f'      <h2>{E(SEASON["heading"])}</h2>\n'
-        f'      <p class="intro">{E(SEASON["intro"])}</p>\n'
-        f'      <div class="events">{"".join(event_card(e) for e in season_now)}</div>\n'
-        f'    </section>\n'
-        f'    <section class="quickfacts">\n'
-        f'      <h2>Macao Winter 2026–2027 Quick Facts</h2>\n'
-        f'      <dl class="facts">{facts}</dl>\n'
-        f'    </section>\n'
-        f'    <section class="faq">\n'
-        f'      <h2>Macao winter FAQ</h2>\n'
-        f'      {faq_html}\n'
-        f'    </section>\n')
-annual_html = ''
-if annual_now:
-    annual_html = ('    <section class="annual">\n'
-                   '      <h2>Annual festivals and events</h2>\n'
-                   '      <p class="intro">The yearly calendar, including dates that are confirmed and festivals whose usual timing is shown until this year\'s dates are announced.</p>\n'
-                   f'      <div class="events">{"".join(event_card(e) for e in annual_now)}</div>\n'
-                   '    </section>\n')
-whats_on = (f'    <div class="head"><h1>What\'s on in Macao</h1><p class="intro">Festivals, races and celebrations coming up in Macao, '
-            'with the videos to watch before you go. Where this season\'s dates have not been announced yet, we show the usual timing. '
-            'Always check the organiser\'s official site before you travel.</p></div>\n'
-            + season_html + annual_html)
-faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
-    {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in WINTER_FAQ]} if season_now else None
-urls.append(page('/whats-on/', title="What's On in Macau: January 2027 Events, Chinese New Year and Festivals",
-                 description='What\'s on in Macao now: New Year\'s Eve countdowns and fireworks, the Tap Seac Christmas Market until early January, Chinese New Year on 6 February 2027, and the annual festival and race calendar, with videos of each.',
-                 view_html=whats_on+read_strip('Festivals & events'), rail_key='whats-on',
-                 ld=[{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': "What's on in Macao",
-                      'url': SITE + '/whats-on/',
-                      'description': 'Macao events calendar with confirmed winter 2026-2027 dates, hours, venues and official organisers.'}]
-                    + ev_ld + ([faq_ld] if faq_ld else [])))
+# what's on: year-round 12-month calendar
+def calendar_videos(month):
+    vids = curated_videos(month['ids'], '', n=3, allow_short=True)
+    if len(vids) < 1:
+        vids = curated_videos([], month.get('fallback', ''), n=3, allow_short=True)
+    elif len(vids) < 3:
+        extra = curated_videos([], month.get('fallback', ''), n=3 - len(vids),
+                               used={v['id'] for v in vids}, allow_short=True)
+        vids.extend(extra)
+    return vids[:3]
+
+
+def whats_on_html():
+    cal = WHATS_ON
+    jump = ''.join(f'<a class="chip" href="#month-{m["id"]}">{E(m["name"][:3])}</a>' for m in cal['months'])
+    jan = ''.join(f'<li><b>{E(name)}.</b> {E(detail)}</li>' for name, detail in cal['now_next']['january'])
+    feb = ''.join(f'<li><b>{E(name)}.</b> {E(detail)}</li>' for name, detail in cal['now_next']['february'])
+    months_html = []
+    all_vids = []
+    for month in cal['months']:
+        vids = calendar_videos(month)
+        all_vids.extend(vids)
+        events = ''.join(f'<li>{E(item)}</li>' for item in month['events'])
+        grid = f'<div class="grid">{"".join(card(v) for v in vids)}</div>' if vids else ''
+        months_html.append(
+            f'    <section class="monthcard" id="month-{month["id"]}">\n'
+            f'      <h2>{E(month["name"])} 2027</h2>\n'
+            f'      <ul>{events}</ul>\n'
+            f'      <section class="localtake"><h2>Local\'s Take</h2><p>{E(month["local"])}</p></section>\n'
+            f'      {grid}\n'
+            f'    </section>')
+    html_out = f'''    <div class="head" id="head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>12-month calendar</span></nav>
+      <h1>{E(cal["h1"])}</h1>
+      <section class="answer" id="direct-answer">
+        <h2>Quick overview</h2>
+        <p>{E(cal["answer"])}</p>
+      </section>
+    </div>
+    <section class="now-next" id="now-next">
+      <h2>{E(cal["now_next"]["heading"])}</h2>
+      <p class="intro">{E(cal["now_next"]["intro"])}</p>
+      <h3>January 2027</h3>
+      <ul>{jan}</ul>
+      <h3>February 2027 preview</h3>
+      <ul>{feb}</ul>
+    </section>
+    <nav class="monthnav" aria-label="Months">{jump}</nav>
+    <section class="calendar" id="calendar">
+      <h2>Macao 12-Month Calendar (Jan–Dec)</h2>
+{''.join(months_html)}
+    </section>'''
+    return html_out, all_vids
+
+
+whats_on, calendar_vids = whats_on_html()
+ev_ld = [event_schema(e) for e in upcoming() if 'start' in e]
+urls.append(page(WHATS_ON['path'], title=WHATS_ON['title'], description=WHATS_ON['description'],
+                 view_html=whats_on + guide_read_strip(WHATS_ON), rail_key='whats-on',
+                 ld=[{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': WHATS_ON['title'],
+                      'url': SITE + WHATS_ON['path'], 'description': WHATS_ON['description'],
+                      'inLanguage': 'en', 'about': {'@type': 'Place', 'name': 'Macao'},
+                      'isPartOf': {'@type': 'WebSite', 'name': NAME, 'url': SITE + '/'},
+                      'mainEntity': item_list(calendar_vids, n=max(20, len(calendar_vids)))},
+                     {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+                         {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
+                         {'@type': 'ListItem', 'position': 2, 'name': WHATS_ON['h1'], 'item': SITE + WHATS_ON['path']}]}]
+                    + ev_ld))
 
 # Grand Prix race-week hub
 gp, H = [v for v in DATA if v['topic'] == 'Grand Prix'], GP_HUB
@@ -1360,6 +1388,7 @@ llms += [
     '## Traveler guides',
     f'- First time in Macao? Start here: {SITE}/start-here/',
     f'- Macao in 1, 2 and 3 days, video itineraries: {SITE}/itineraries/',
+    f'- Macao 12-month event calendar and what\'s on in 2027: {SITE}/whats-on/',
     '',
     '## Winter 2026-2027',
     f'- What\'s on, including Light Up Macao 2026, New Year\'s Eve and Chinese New Year: {SITE}/whats-on/',
