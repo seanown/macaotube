@@ -27,6 +27,8 @@ OUT = os.path.join(HERE, 'site')
 GA_ID = 'G-LDG73TDR2R'
 # Baidu Tongji site code: the 32 characters after 'hm.js?'. Empty = no Baidu Tongji.
 BAIDU_ID = 'b844c9f0bbbb22e5a149c38476c4cdf4'
+# Microsoft Clarity project ID (public, safe to commit). Empty = no Clarity.
+CLARITY_ID = '102swew2a89'
 PAGE_SIZE = 48
 TODAY = dt.date.today()
 BUILT = TODAY.isoformat()
@@ -326,6 +328,14 @@ def analytics():
         out += ('<script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");'
                 f'hm.src="https://hm.baidu.com/hm.js?{BAIDU_ID}";var s=document.getElementsByTagName("script")[0];'
                 's.parentNode.insertBefore(hm,s);})();</script>\n')
+    if CLARITY_ID:
+        assert CLARITY_ID.isalnum(), 'CLARITY_ID should be the Clarity project ID'
+        out += ('<script type="text/javascript">'
+                '(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};'
+                't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;'
+                'y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})'
+                f'(window, document, "clarity", "script", "{CLARITY_ID}");'
+                '</script>\n')
     return out
 
 
@@ -1235,7 +1245,7 @@ privacy_html = """    <article class="prose">
       </section>
       <section>
         <h2>Visitor statistics</h2>
-        <p>We use Google Analytics and Baidu Tongji to count visits and see which pages are useful. They set cookies and record things like the pages you view, your device type and your approximate location. We use these numbers only in aggregate, to improve the site, and we do not sell them. You can block these cookies in your browser settings without losing any feature of MacaoTube.</p>
+        <p>We use Google Analytics, Baidu Tongji and Microsoft Clarity to count visits and see which pages are useful. They set cookies and record things like the pages you view, your device type and your approximate location. Microsoft Clarity also records clicks, scrolling and session replays so we can see how the site is used. We use these numbers only to improve the site, and we do not sell them. You can block these cookies in your browser settings without losing any feature of MacaoTube.</p>
       </section>
       <section>
         <h2>Watch later</h2>
@@ -1245,7 +1255,7 @@ privacy_html = """    <article class="prose">
         <h2>Email</h2>
         <p>If you email us, we use your message and address only to reply and to follow up on what you asked about. Contact: <a href="mailto:hello@macaotube.org">hello@macaotube.org</a>; for sponsorship, <a href="mailto:partners@macaotube.org">partners@macaotube.org</a>.</p>
       </section>
-      <p class="fine">Last updated 5 November 2026.</p>
+      <p class="fine">Last updated 2 January 2027.</p>
     </article>"""
 urls.append(page('/privacy/', title='Privacy', description='How MacaoTube handles data: YouTube API Services, visitor statistics, Watch later and email.',
                  view_html=privacy_html, rail_key='privacy',
