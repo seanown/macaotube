@@ -6,7 +6,8 @@ filters, search and "Show more".
 
 Output
   site/index.html, site/videos/, site/shorts/, site/official/, site/creators/,
-  site/topics/ (directory) and site/topics/<slug>/, site/about/, site/later/,
+  site/topics/ (directory) and site/topics/<slug>/, site/start-here/, site/itineraries/,
+  site/about/, site/later/,
   site/404.html, site/videos.json, site/new-this-week.json, site/sitemap.xml, site/robots.txt, site/llms.txt, site/urls.txt
   plus everything in static/ (icons, preview image, logo, IndexNow key).
 """
@@ -14,7 +15,8 @@ import datetime as dt, html, json, os, shutil
 import re
 from datetime import timezone
 from pages import (SITE, NAME, TOPICS, SECTIONS, EVENTS, SEASON, SEASONAL_EVENTS, WINTER_FACTS, WINTER_FAQ,
-                   PACKAGES, PARTNER_EMAIL, SPONSORS, SOCIAL, GP_HUB, GP_OFFICIAL, FF_HUB, topic_path)
+                   PACKAGES, PARTNER_EMAIL, SPONSORS, SOCIAL, GP_HUB, GP_OFFICIAL, FF_HUB, topic_path,
+                   START_HERE, ITINERARIES, meetmacao)
 from rerank import IN_TITLE, SPAM, OFF_TOPIC, CULTURE, GP, CJK, LATIN_WORD, topic as classify_topic, news_off_topic
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -83,7 +85,7 @@ def new_this_week_pool():
         if v['official']:
             if OFF_TOPIC.search(t + ' ' + v.get('desc', '')[:120]) and not GP.search(t):
                 continue
-            if news_off_topic(t, v.get('channel', ''), v.get('desc', '')):
+            if news_off_topic(t, v.get('channel', ''), ''):
                 continue
             if v['views'] < 300 and not recent_official:
                 continue
@@ -135,6 +137,8 @@ def watch_later_extras():
         if v['official']:
             if OFF_TOPIC.search(t + ' ' + v.get('desc', '')[:120]) and not GP.search(t):
                 continue
+            if news_off_topic(t, v.get('channel', ''), ''):
+                continue
             if v['views'] < 300 and not recent_official:
                 continue
             if str(v.get('channel', '')).startswith('DSCD') and classify_topic(t) not in CULTURE:
@@ -143,6 +147,8 @@ def watch_later_extras():
             if not IN_TITLE.search(t):
                 continue
             if SPAM.search(t):
+                continue
+            if news_off_topic(t, v.get('channel', ''), v.get('desc', '')):
                 continue
         fetched = dt.datetime.fromisoformat(v.get('fetched') or now.date().isoformat()).replace(tzinfo=timezone.utc)
         if (now - fetched).days > 30:
@@ -650,6 +656,104 @@ def read_strip(t):
             f'<p>Written answers from Meet Macao, the text side of this guide:</p><ul class="readmore-qs">{qs}</ul>'
             f'<p class="readmore-links"><a href="{r["url"]}" target="_blank" rel="noopener">{r["label"]} →</a></p></section>\n')
 
+def guides_html():
+    """Homepage entry points for first-time visitors."""
+    return """    <section class="guides" id="guides">
+      <h2>Plan your visit</h2>
+      <div class="guide-grid">
+        <a class="guide-card" href="/start-here/"><b>First time in Macao? Start here</b><span>Ferries from Hong Kong, patacas and Hong Kong dollars, free resort shuttles, and the practical tips first-timers need.</span></a>
+        <a class="guide-card" href="/itineraries/"><b>Macao in 1, 2 &amp; 3 days</b><span>Video itineraries for one day on the peninsula, two days with Cotai, and three days with Coloane and food walks.</span></a>
+      </div>
+    </section>
+"""
+
+
+def curated_videos(ids, fallback='', n=6, used=None):
+    """Keep curated IDs that are still in the ranked catalogue, then fill from a title pattern."""
+    used = used if used is not None else set()
+    by_id = {v['id']: v for v in DATA}
+    out = []
+    for vid in ids:
+        v = by_id.get(vid)
+        if v and v['id'] not in used:
+            out.append(v)
+            used.add(v['id'])
+        if len(out) >= n:
+            return out
+    if fallback:
+        rx = re.compile(fallback, re.I)
+        for v in DATA:
+            if v['id'] in used or v['short'] or v.get('lang') != 'English':
+                continue
+            if news_off_topic(v['title'], v.get('channel', '')):
+                continue
+            if rx.search(v['title']):
+                out.append(v)
+                used.add(v['id'])
+            if len(out) >= n:
+                break
+    return out
+
+
+def guide_read_strip(guide):
+    links = ''.join(
+        f'<li><a href="{E(meetmacao(url, guide["campaign"]))}" target="_blank" rel="noopener">{E(label)}</a></li>'
+        for url, label in guide['read'])
+    return (f'    <section class="readmore" aria-label="Prefer reading?"><h2>Prefer reading?</h2>'
+            f'<p>Written answers from Meet Macao, the text side of this guide:</p>'
+            f'<ul class="readmore-qs">{links}</ul></section>\n')
+
+
+def guide_page_html(guide):
+    used, sections = set(), []
+    all_vids = []
+    for sec in guide['sections']:
+        vids = curated_videos(sec['ids'], sec.get('fallback', ''), n=6, used=used)
+        all_vids.extend(vids)
+        sections.append((sec, vids))
+    local = guide['local']
+    local_html = ''.join(f'<p>{E(p)}</p>' for p in local) if isinstance(local, list) else f'<p>{E(local)}</p>'
+    rows = ''.join(
+        f'''    <section class="guide-sec gprow">
+      <h2>{E(sec["heading"])}</h2>
+      <p class="blurb">{E(sec["blurb"])}</p>
+      <div class="grid">{"".join(card(v) for v in vids)}</div>
+    </section>'''
+        for sec, vids in sections if vids)
+    html_out = f'''    <div class="head" id="head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>{E(guide["h1"])}</span></nav>
+      <h1>{E(guide["h1"])}</h1>
+      <section class="answer" id="direct-answer">
+        <h2>Quick overview</h2>
+        <p>{E(guide["answer"])}</p>
+      </section>
+      <section class="localtake" id="locals-take">
+        <h2>Local's Take</h2>
+        {local_html}
+      </section>
+    </div>
+{rows}'''
+    return html_out, all_vids
+
+
+def guide_ld(guide, videos):
+    path = guide['path']
+    return [
+        {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': guide['title'], 'url': SITE + path,
+         'description': guide['description'], 'inLanguage': 'en', 'about': {'@type': 'Place', 'name': 'Macao'},
+         'isPartOf': {'@type': 'WebSite', 'name': NAME, 'url': SITE + '/'},
+         'mainEntity': item_list(videos, n=max(20, len(videos)))},
+        {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': guide['h1'], 'item': SITE + path}]},
+        {'@context': 'https://schema.org', '@type': 'ItemList', 'name': guide['h1'],
+         'numberOfItems': len(videos),
+         'itemListElement': [
+             {'@type': 'ListItem', 'position': i + 1, 'url': yt_url(v), 'name': v['title']}
+             for i, v in enumerate(videos)]},
+    ]
+
+
 def read_text_strip():
     """Homepage pointer to the text side: guides and Q&A on meetmacao.com (split by format)."""
     q = 'https://www.meetmacao.com/macau-qa.html?utm_source=macaotube&utm_medium=referral&utm_campaign=text_entry'
@@ -693,6 +797,7 @@ for key, s in SECTIONS.items():
     head = f'<h1>{E(s["h1"])}</h1><p class="intro">{E(s["intro"])}</p>{count}'
     if key == 'home':
         head += coming_up_strip()
+        head += guides_html()
         head += read_text_strip()
     head += sponsor_line(s['path'])
     ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': s['title'], 'url': SITE + s['path'],
@@ -936,7 +1041,7 @@ for label, pat in H['rows']:
     if len(pick) >= 3:
         used.update(v['id'] for v in hits)
         rows.append((label, pick))
-gp_ev = next((e for e in EVENTS if e['link'] == H['path']), None)
+gp_ev = next((e for e in upcoming() if e.get('link') == H['path']), None)
 facts = ''.join(f'<div><dt>{E(k)}</dt><dd>{E(val)}</dd></div>' for k, val in H['facts'])
 rows_html = ''.join(f"""
     <section class="gprow">
@@ -968,15 +1073,32 @@ gp_ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': H['title
          {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
              {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in H['faq']]}]
 if gp_ev:
-    gp_ld.append({'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': gp_ev['name'], 'sport': 'Motor racing',
-                  'startDate': gp_ev['start'], 'endDate': gp_ev['end'], 'eventStatus': 'https://schema.org/EventScheduled',
-                  'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode', 'url': GP_OFFICIAL,
-                  'description': gp_ev['what'],
-                  'image': [SITE + '/og.png'],
-                  'location': {'@type': 'Place', 'name': 'Guia Circuit',
-                               'address': {'@type': 'PostalAddress', 'addressLocality': 'Macao', 'addressCountry': 'MO'}},
-                  **event_extras(gp_ev)})
+    gp_event = {'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': gp_ev['name'], 'sport': 'Motor racing',
+                'eventStatus': 'https://schema.org/EventScheduled',
+                'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode', 'url': GP_OFFICIAL,
+                'description': gp_ev['what'] if 'start' in gp_ev else (
+                    'The 74th Macau Grand Prix is expected in November 2027. '
+                    'The organiser has not confirmed the exact race dates yet.'),
+                'image': [SITE + '/og.png'],
+                'location': {'@type': 'Place', 'name': 'Guia Circuit',
+                             'address': {'@type': 'PostalAddress', 'addressLocality': 'Macao', 'addressCountry': 'MO'}},
+                'organizer': {'@type': 'Organization', 'name': gp_ev['organizer'][0], 'url': gp_ev['organizer'][1]}}
+    if 'start' in gp_ev:
+        gp_event['startDate'] = gp_ev['start']
+        gp_event['endDate'] = gp_ev['end']
+        gp_event.update(event_extras(gp_ev))
+    else:
+        # 2027 dates are not confirmed: keep the event current without inventing days.
+        gp_event['startDate'] = '2027-11'
+    gp_ld.append(gp_event)
 urls.append(page(H['path'], title=H['title'], description=H['description'], view_html=gp_html+read_strip('Grand Prix'), rail_key='whats-on', ld=gp_ld))
+
+# traveler guides
+for guide, rail in ((START_HERE, 'start-here'), (ITINERARIES, 'itineraries')):
+    html_out, vids = guide_page_html(guide)
+    urls.append(page(guide['path'], title=guide['title'], description=guide['description'],
+                     view_html=html_out + guide_read_strip(guide), rail_key=rail,
+                     ld=guide_ld(guide, vids)))
 
 # Food Festival hub
 F = FF_HUB
@@ -1234,6 +1356,10 @@ llms = [
 for u in urls:
     llms.append(f'- {u}')
 llms += [
+    '',
+    '## Traveler guides',
+    f'- First time in Macao? Start here: {SITE}/start-here/',
+    f'- Macao in 1, 2 and 3 days, video itineraries: {SITE}/itineraries/',
     '',
     '## Winter 2026-2027',
     f'- What\'s on, including Light Up Macao 2026, New Year\'s Eve and Chinese New Year: {SITE}/whats-on/',

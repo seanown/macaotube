@@ -212,10 +212,89 @@ EVENTS = [
      'free': True, 'source': 'https://www.gov.mo/en/news/372814'},
     {'name': '74th Macau Grand Prix', 'when': 'Usually mid-to-late November', 'sort': '2027-11-18',
      'where': 'Guia Circuit',
-     'what': 'Next year’s edition of the street race.',
-     'link': '/topics/grand-prix/', 'organizer': ('Macau Grand Prix Committee', 'https://www.macau.grandprix.gov.mo'),
+     'what': 'The 74th Macau Grand Prix is expected in November 2027. The organiser has not confirmed the dates yet.',
+     'link': '/grand-prix/', 'organizer': ('Macau Grand Prix Committee', 'https://www.macau.grandprix.gov.mo'),
      'tickets': 'https://www.macau.grandprix.gov.mo', 'source': 'https://51gt3.com'},
 ]
+
+
+def meetmacao(url, campaign):
+    sep = '&' if '?' in url else '?'
+    return f'{url}{sep}utm_source=macaotube&utm_medium=referral&utm_campaign={campaign}'
+
+
+# Traveler guide pages. Direct answers are written so search and AI systems can quote them.
+START_HERE = {
+    'path': '/start-here/',
+    'title': 'First Time in Macao? Start Here: Ferries, Money and Practical Tips',
+    'h1': 'First Time in Macao? Start Here',
+    'description': 'A first-timer video guide to Macao: how to get here from Hong Kong, HKD and patacas, free resort shuttles, and the sights most visitors see first.',
+    'answer': ('Macao is a compact city on China\'s south coast, about an hour from Hong Kong by ferry or bridge bus. '
+               'First-time visitors usually walk the UNESCO Historic Centre, try Macanese food and egg tarts, and get around on free resort shuttles, buses or taxis. '
+               'Bring your passport, because Hong Kong and Macao are separate borders.'),
+    'local': [
+        'If you are coming from Hong Kong, pick the arrival point before you pick the ticket. Ferries from Sheung Wan take about an hour: Outer Harbour is the peninsula terminal, closer to the Historic Centre, and Taipa is the practical choice for many Cotai hotels. The Hong Kong-Zhuhai-Macao Bridge bus is the other common route; it arrives at Macao Port, not in the old town. Carry your passport. This is a real border.',
+        'Macao uses the pataca (MOP). Hong Kong dollars are widely accepted, often at a simple one-to-one checkout convention, but that is not the official rate: the pataca is linked at HK$1 to MOP 1.03. Change may come back in patacas. Keep some MOP for buses and small shops.',
+        'The big resorts run free shuttle buses between hotels, the airport and the ferry terminals. You do not need to gamble to ride them. They will not replace walking the old town, and a taxi is the practical way to cross between Cotai and the peninsula. Casino floors are 21+; lobbies, shops and restaurants are open to everyone.',
+        'The usual first-timer mistakes are landing at the wrong ferry terminal, assuming Cotai is a short walk from Senado Square, and forgetting to leave time for immigration. Check the terminal on your booking, then start with the old city if this is your first day.',
+    ],
+    'sections': [
+        {'heading': 'Getting to Macao from Hong Kong',
+         'blurb': 'Ferry rides, the bridge bus, and what the crossing actually looks like.',
+         'ids': ['gdqxqxGbTzM', 'whYBITIHTpU', 'xmUDdFgfXTY', 'emjI3ytqDPY', '6Mr2O2hgBQU', 'tZxu5MddyKg'],
+         'fallback': r'ferry|hong kong to macau|hong kong to macao|hzmb|bridge bus'},
+        {'heading': 'Getting Around & Money Tips',
+         'blurb': 'Free resort shuttles, local buses and the practical money questions first-timers ask.',
+         'ids': ['ouJ2c5VD5dc', 'OGxQgqKXmyY', 'meum_dtsYjM', '0yYFHTyW79M', 'bNGcuBxaqKA', 'CdZ50qCuy-4'],
+         'fallback': r'free shuttle|getting around|travel tips|how expensive'},
+        {'heading': 'First-Timer Highlights & Practical Tips',
+         'blurb': 'The old town, a first walk through the sights, and the clips people watch before they go.',
+         'ids': ['0gVjKW3xUOg', 'V0Ehlo1QG7I', 'Ham0cx8gS9s', 'xnybGgcArSU', '72OvShkMqFs', 'm3dtYSxZo14'],
+         'fallback': r'first time|things to know|historic cent|senado|ruins of st|travel guide'},
+    ],
+    'read': [
+        ('https://www.meetmacao.com/macau-qa/hong-kong-macau-ferry-time.html', 'How long does the ferry from Hong Kong to Macau take?'),
+        ('https://www.meetmacao.com/macau-qa/macau-currency.html', 'What currency does Macau use? Is the pataca the same as HKD?'),
+        ('https://www.meetmacao.com/macau-qa/macau-visa-free-countries.html', 'Which countries can visit Macau without a visa?'),
+        ('https://www.meetmacao.com/macau-qa/macau-esim-local-sim.html', 'Can I use an eSIM in Macau, or should I buy a local SIM?'),
+        ('https://www.meetmacao.com/where-to-stay.html', 'Where to stay in Macao'),
+    ],
+    'campaign': 'start_here',
+}
+
+ITINERARIES = {
+    'path': '/itineraries/',
+    'title': 'Macao in 1, 2 & 3 Days: Video Itineraries for First-Time Visitors',
+    'h1': 'Macao in 1, 2 & 3 Days — Video Itineraries',
+    'description': 'Video itineraries for one, two and three days in Macao: the Historic Centre, Cotai and shows, then Coloane, food walks and quieter streets.',
+    'answer': ('One day in Macao covers the Historic Centre and the peninsula. Two days add Cotai, the big resorts and an evening show. '
+               'Three days leave time for Coloane, a local food walk and quieter streets. Use the videos below to picture each pace, then open the matching Meet Macao itinerary if you prefer a written plan.'),
+    'local': ('If you only have one day, stay on the peninsula: A-Ma Temple, Senado Square, the Ruins of St Paul\'s and a proper lunch. '
+              'A second day is when Cotai makes sense, with the resort walkways and a show such as the House of Dancing Water. '
+              'On a third day, slow down in Coloane, follow an egg-tart and street-food walk, and leave room for a quieter lane or a hillside view. Wear comfortable shoes: the old city is hills and steps.'),
+    'sections': [
+        {'heading': '1 Day: Historic Centre & Peninsula',
+         'blurb': 'A first day on the peninsula, from the ferry or bridge through the old town.',
+         'ids': ['NfR_cGjNbME', '6Mr2O2hgBQU', 'xmUDdFgfXTY', 'Ham0cx8gS9s', 'xnybGgcArSU', '72OvShkMqFs'],
+         'fallback': r'one day|1[- ]day|day trip|historic cent|senado|ruins of st'},
+        {'heading': '2 Days: Adding Cotai & Shows',
+         'blurb': 'A second day for Cotai, the resorts and an evening show.',
+         'ids': ['ClOzj6WBDMY', '4p6Zqcv22xE', 'GKtWhiz85EM', 'OIaYOjg9vrw', 'BTAo52FQxDk', 'APbzYIKsDjA'],
+         'fallback': r'2 days|two days|dancing water|cotai strip'},
+        {'heading': '3 Days: Coloane, Food Walks & Hidden Gems',
+         'blurb': 'A slower third day for Coloane, egg tarts, street food and the quieter side of Macao.',
+         'ids': ['eZ3nWhT7f9A', 'xXudB1bKpgY', 'iP4brwFJgNk', 'Qf5YQN7bq1k', 'YHTWU4nhSIU', 'urPBN6XhAYc'],
+         'fallback': r'3 days|three days|coloane|street food|egg tart|hidden'},
+    ],
+    'read': [
+        ('https://www.meetmacao.com/itineraries/macao-in-1-day.html', 'Macao in 1 Day'),
+        ('https://www.meetmacao.com/itineraries/macao-in-2-days.html', 'Macao in 2 Days'),
+        ('https://www.meetmacao.com/itineraries/macao-in-3-days.html', 'Macao in 3 Days'),
+        ('https://www.meetmacao.com/itineraries/world-heritage-walk.html', 'World Heritage Walk'),
+        ('https://www.meetmacao.com/itineraries/egg-tart-and-street-food-crawl.html', 'Egg Tart & Street Food Crawl'),
+    ],
+    'campaign': 'video_itineraries',
+}
 
 
 # Seasonal listings sit beside the annual calendar so a winter (or later season)
