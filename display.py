@@ -12,9 +12,12 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 CJK = re.compile(r'[\u4e00-\u9fff]')
+# Chinese, Japanese kana and Korean Hangul are all stripped from on-site English text.
+NON_EN_SCRIPT = re.compile(r'[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]')
 LATIN_WORD = re.compile(r'[A-Za-z]{3,}')
-FW_PUNCT = re.compile(r'[【】｜「」『』《》〈〉（）“”‘’‧·•★☆※～~、，。！？：；／＼﹗．]')
-SEP = re.compile(r'\s*(?:/|\||｜)\s*')
+FW_PUNCT = re.compile(r'[【】｜「」『』《》〈〉（）“”‧·•★☆※～~、，。！？：；／＼﹗．]')
+EN_HINT = re.compile(r'\b(the|of|and|in|to|for|with|from|opening|highlights|festival|macao|macau|grand|detailed|program)\b', re.I)
+PT_HINT = re.compile(r'\b(de|do|da|dos|das|com|para|cerim[oó]nia|abertura|sabores|melhores|momentos)\b', re.I)
 
 # Official and creator channels whose YouTube names mix Chinese and English.
 CHANNEL_EN = {
@@ -62,6 +65,20 @@ CHANNEL_EN = {
     '04 MY famiLEE 李享生活': 'MY famiLEE',
     '亿起去旅行': 'Lets Travel Together',
     'JingYi靖怡': 'JingYi',
+    'FoodyTrip 푸디트립': 'FoodyTrip',
+    'ISSEI / いっせい': 'ISSEI',
+    'Nicole from Korea 니콜 프롬 코리아': 'Nicole from Korea',
+    "The Penniless Girl's 막살아보세": "The Penniless Girl's",
+    'omemo 올리네': 'omemo',
+    '동네사위와 미미의 무안도전': 'Dongne Son-in-law and Mimi',
+    '라이브아이 · LiveEye': 'LiveEye',
+    '려욱이의 아지트': "Ryeowook's Agit",
+    '밍고 Mingo': 'Mingo',
+    '와인비버winebibber': 'winebibber',
+    '우쭈쭈': 'UjjuJju',
+    '유월로그': 'June Log',
+    '조제니': 'Jo Jenny',
+    '채채랜드TV': 'Chaechae Land TV',
 }
 
 # Accurate English titles for high-value or curated videos whose YouTube
@@ -140,6 +157,7 @@ TITLE_EN = {
     'xRa8WIkNHmg': 'Macao International Fireworks Contest: China vs Italy',
     'B-RSQn_wiMg': 'Macao International Fireworks Contest: Japan vs Portugal',
     'w6FpOYlizvo': '36th Macao International Music Festival',
+    'tBj77w634MU': 'Grand Opening of Zape Taste Jam',
     'UHIxjkIt224': 'No seats from Hong Kong, fly from Macao: Air Macau economy to Shanghai Pudong',
 }
 
@@ -1230,6 +1248,7 @@ def _replace_ordinals(text):
 
 def _clean_english(text):
     text = text.replace('\u3000', ' ').replace('\xa0', ' ')
+    text = text.replace('’', "'").replace('‘', "'")
     text = FW_PUNCT.sub(' ', text)
     text = re.sub(r'[|｜]+', ' ', text)
     text = re.sub(r'\s+', ' ', text)
@@ -1250,38 +1269,56 @@ def has_cjk(text):
     return bool(CJK.search(text or ''))
 
 
+def has_non_english(text):
+    return bool(NON_EN_SCRIPT.search(text or ''))
+
+
+def _split_language_segments(raw):
+    """Split bilingual titles on bars, and on slashes that are not dates."""
+    parts = []
+    for chunk in re.split(r'\s*[|｜]\s*', raw or ''):
+        parts.extend(re.split(r'(?<!\d)\s*/\s*(?!\d)', chunk))
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _is_portuguese(text):
+    return len(PT_HINT.findall(text or '')) >= 2 and len(EN_HINT.findall(text or '')) == 0
+
+
 def strip_bilingual(title):
-    """Keep the English side of a bilingual title and drop CJK plus full-width marks."""
+    """Keep the English side of a bilingual title and drop non-English scripts."""
     raw = title or ''
-    if not has_cjk(raw) and not re.search(r'[【】｜「」『』《》]', raw):
+    if not has_non_english(raw) and not re.search(r'[【】｜「」『』《》]', raw):
         return _clean_english(raw)
 
-    # Prefer an English segment when the title is split by a slash or bar.
-    parts = [p.strip() for p in SEP.split(raw) if p.strip()]
+    parts = _split_language_segments(raw)
     english_parts = []
     if len(parts) > 1:
         for part in parts:
-            cleaned = _clean_english(CJK.sub(' ', part))
+            cleaned = _clean_english(NON_EN_SCRIPT.sub(' ', part))
             if _latin_score(cleaned)[0] >= 2 or (_latin_score(cleaned)[1] >= 12 and LATIN_WORD.search(cleaned)):
                 english_parts.append(cleaned)
         if english_parts:
-            # Keep the longest English segment; bilingual titles usually put the
-            # full English name on one side of the separator.
-            best = max(english_parts, key=lambda s: (_latin_score(s), len(s)))
-            if _latin_score(best)[0] >= 2:
-                return best
+            english_only = [p for p in english_parts if not _is_portuguese(p)]
+            chosen = english_only or english_parts
+            # Keep complementary English segments in order, dropping duplicates.
+            kept, seen = [], set()
+            for part in chosen:
+                key = re.sub(r'[^a-z0-9]+', '', part.lower())
+                if key and key not in seen:
+                    seen.add(key)
+                    kept.append(part)
+            if kept and _latin_score(' '.join(kept))[0] >= 2:
+                return _clean_english(' | '.join(kept) if len(kept) > 1 else kept[0])
 
-    cleaned = _clean_english(CJK.sub(' ', raw))
-    # Prefer the longest English phrase when leftover years or numbers remain.
-    runs = re.findall(r"[A-Za-z][A-Za-z0-9'’:,.&+\-]*(?:\s+[A-Za-z0-9'’:,.&+\-()]+){3,}", cleaned)
-    if runs:
-        best = max(runs, key=lambda s: (_latin_score(s), len(s)))
-        # Drop a short leftover prefix such as initials plus stray numbers.
-        m = re.search(r'(?:^|\s)([A-Z][a-z]+(?:\s+[A-Za-z0-9\'’:,.&+\-()]+){3,})$', best)
-        if m and _latin_score(m.group(1))[0] >= 4:
-            best = m.group(1)
-        if _latin_score(best)[0] >= 4:
-            return _clean_english(best)
+    cleaned = _clean_english(NON_EN_SCRIPT.sub(' ', raw))
+    # Drop leftover ordinal or date fragments that remain after the Chinese text is removed.
+    m = re.match(r'^[\d\s()/.-]+([A-Za-z].+)$', cleaned)
+    if m and _latin_score(m.group(1))[0] >= 4:
+        cleaned = _clean_english(m.group(1))
+    # Keep the full remaining English title, including punctuation such as ?!.
+    if _latin_score(cleaned)[0] >= 2:
+        return cleaned
     return cleaned
 
 
@@ -1290,7 +1327,7 @@ def glossary_translate(title):
     for zh, en in _GLOSSARY:
         if zh in text:
             text = text.replace(zh, f' {en} ')
-    text = CJK.sub(' ', text)
+    text = NON_EN_SCRIPT.sub(' ', text)
     return _clean_english(text)
 
 
@@ -1302,7 +1339,7 @@ def _fallback_title(video, translated):
     if m:
         year = m.group(1) + ' '
     base = translated if translated and _latin_score(translated)[0] else ''
-    if base and not has_cjk(base):
+    if base and not has_non_english(base):
         return base
     if channel:
         return _clean_english(f'{year}{topic} video from {channel}')
@@ -1313,11 +1350,9 @@ def display_channel(channel):
     raw = (channel or '').strip()
     if raw in CHANNEL_EN:
         return CHANNEL_EN[raw]
-    if not has_cjk(raw) and not re.search(r'[【】｜「」『』《》]', raw):
+    if not has_non_english(raw) and not re.search(r'[【】｜「」『』《》]', raw):
         return raw
-    cleaned = _clean_english(CJK.sub(' ', raw))
-    cleaned = re.sub(r'[\u3040-\u30ff\uac00-\ud7af]', ' ', cleaned)
-    cleaned = _clean_english(cleaned)
+    cleaned = _clean_english(NON_EN_SCRIPT.sub(' ', raw))
     if cleaned and LATIN_WORD.search(cleaned):
         return cleaned
     return cleaned or 'Macao channel'
@@ -1337,30 +1372,30 @@ def display_title(video_or_title, video=None):
     if vid and vid in TITLE_EN:
         return TITLE_EN[vid]
 
-    if not has_cjk(title) and not re.search(r'[【】｜「」『』《》]', title):
+    if not has_non_english(title) and not re.search(r'[【】｜「」『』《》]', title):
         cleaned = _clean_english(title)
         return cleaned or title
 
     stripped = strip_bilingual(title)
     words, letters = _latin_score(stripped)
-    cjk_chars = len(CJK.findall(title))
+    script_chars = len(NON_EN_SCRIPT.findall(title))
     # Use the stripped English when it is the main content, or when only a
     # short Chinese tag remains. Short English leftovers inside a mostly
     # Chinese title should go through the glossary instead.
-    if stripped and not has_cjk(stripped) and (
-            words >= 4 or letters >= 20 or (words >= 2 and cjk_chars <= 8)):
+    if stripped and not has_non_english(stripped) and (
+            words >= 4 or letters >= 20 or (words >= 2 and script_chars <= 8)):
         return stripped
 
     translated = glossary_translate(title)
     t_words, t_letters = _latin_score(translated)
     weak = {'macao', 'and', 'arts', 'theatre', 'temple', 'fortress', 'square', 'islands', 'macao food'}
-    if translated and not has_cjk(translated) and (t_words >= 1 or t_letters >= 4) and translated.lower() not in weak and len(translated) >= 8:
+    if translated and not has_non_english(translated) and (t_words >= 1 or t_letters >= 4) and translated.lower() not in weak and len(translated) >= 8:
         # If stripping kept a clearly better English title, use that.
-        if stripped and not has_cjk(stripped) and _latin_score(stripped) > (t_words, t_letters) and words >= 3:
+        if stripped and not has_non_english(stripped) and _latin_score(stripped) > (t_words, t_letters) and words >= 3:
             return stripped
         return translated
 
-    if stripped and not has_cjk(stripped) and (words >= 2 or letters >= 8):
+    if stripped and not has_non_english(stripped) and (words >= 2 or letters >= 8):
         return stripped
 
     return _fallback_title(video, translated or stripped)
