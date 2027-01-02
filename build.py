@@ -733,7 +733,7 @@ def guide_page_html(guide):
         <p>{E(guide["answer"])}</p>
       </section>
       <section class="localtake" id="locals-take">
-        <h2>Local's Take</h2>
+        <h2>Sean's Take</h2>
         {local_html}
       </section>
     </div>
@@ -1013,7 +1013,7 @@ def whats_on_html():
             f'    <section class="monthcard" id="month-{month["id"]}">\n'
             f'      <h2>{E(month["name"])} 2027</h2>\n'
             f'      <ul>{events}</ul>\n'
-            f'      <section class="localtake"><h2>Local\'s Take</h2><p>{E(month["local"])}</p></section>\n'
+            f'      <section class="localtake"><h2>Sean\'s Take</h2><p>{E(month["local"])}</p></section>\n'
             f'      {grid}\n'
             f'    </section>')
     html_out = f'''    <div class="head" id="head">
