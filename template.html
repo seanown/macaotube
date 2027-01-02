@@ -78,7 +78,8 @@ main { min-width: 0; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 48p
 .crumbs { font-size: 13px; color: var(--muted); display: flex; gap: 6px; flex-wrap: wrap; }
 .crumbs a:hover { color: var(--accent); text-decoration: underline; }
 
-/* homepage: New this week sits above the popular filter bar */
+/* homepage: New this week sits above the popular filter bar.
+   Listing pages put Filters / Popular / Newest first, then Recently added. */
 .readmore { margin: 22px 0 26px; padding: 18px 20px; border: 1px solid var(--line, #e5e5e5); border-radius: 12px; }
 .readmore h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
 .readmore p { margin: 0 0 10px; line-height: 1.55; }
@@ -91,6 +92,7 @@ main { min-width: 0; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 48p
 
 /* filters */
 .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 2px 0 16px; }
+.recent { margin-top: 4px; }
 .chip { height: 32px; padding: 0 12px; border-radius: 8px; background: var(--surface); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .chip:hover { background: var(--surface-2); }
 .chip[aria-pressed=true], .chip[aria-current=page], .chip.on { background: var(--ink); color: var(--bg); }
@@ -244,6 +246,12 @@ main { min-width: 0; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 48p
   .search button { width: 46px; }
   .grid.shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .head h1 { font-size: 21px; }
+  /* keep Recently added as a swipeable strip so Popular / Newest stay nearby */
+  .recent .grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+                  overscroll-behavior-x: contain; margin-right: -16px; padding: 0 16px 4px 0; scrollbar-width: none; }
+  .recent .grid::-webkit-scrollbar { display: none; }
+  .recent .grid .card { flex: 0 0 78%; scroll-snap-align: start; }
+  .recent .grid.shorts .card { flex-basis: 46%; }
 }
 @media (prefers-reduced-motion: reduce) { .thumb img, .rail { transition: none; } }
 </style>
@@ -371,6 +379,7 @@ if (PAGE.view === 'list' || PAGE.view === 'later') {
   const B = PAGE.base || {};
   const EX = new Set(PAGE.exclude || []);
   const HOME = !!PAGE.home;
+  const FRESH = !!PAGE.fresh;
   const isDefault = () => ORDER.every(k => F[k] === (k === 'sort' ? 'top' : '')) && !F.q;
 
   function catalogRows() {
@@ -387,14 +396,15 @@ if (PAGE.view === 'list' || PAGE.view === 'later') {
   function rows() {
     const r = catalogRows();
     // Homepage default view: drop New this week duplicates and do not backfill the first page.
-    if (HOME && isDefault() && EX.size) {
+    // Listing pages do the same for the Recently added strip.
+    if ((HOME || FRESH) && isDefault() && EX.size) {
       return r.slice(0, PAGE_SIZE).filter(v => !EX.has(v.id)).concat(r.slice(PAGE_SIZE).filter(v => !EX.has(v.id)));
     }
     return r;
   }
 
   function firstPageSize(r) {
-    if (HOME && isDefault() && EX.size) {
+    if ((HOME || FRESH) && isDefault() && EX.size) {
       return catalogRows().slice(0, PAGE_SIZE).filter(v => !EX.has(v.id)).length;
     }
     return Math.min(PAGE_SIZE, r.length);
@@ -403,6 +413,8 @@ if (PAGE.view === 'list' || PAGE.view === 'later') {
   function syncNewWeek() {
     const nw = $('newweek');
     if (nw) nw.hidden = !(HOME && isDefault());
+    const rec = $('recent');
+    if (rec) rec.hidden = !(FRESH && isDefault());
   }
 
   function card(v) {
@@ -434,10 +446,14 @@ if (PAGE.view === 'list' || PAGE.view === 'later') {
   function renderBar() {
     const active = ORDER.filter(k => k !== 'sort' && F[k]).map(k =>
       `<button class="chip on" data-clear="${k}">${esc(FILTERS[k].opts.find(o => o[0] === F[k])[1])} <span class="x" aria-hidden="true">✕</span></button>`).join('');
-    const sortChip = F.sort !== 'top' ? `<button class="chip on" data-clear="sort">${esc(FILTERS.sort.opts.find(o => o[0] === F.sort)[1])} <span class="x" aria-hidden="true">✕</span></button>` : '';
+    const sortChip = F.sort !== 'top' && !(FRESH && F.sort === 'new') ? `<button class="chip on" data-clear="sort">${esc(FILTERS.sort.opts.find(o => o[0] === F.sort)[1])} <span class="x" aria-hidden="true">✕</span></button>` : '';
     const qChip = F.q ? `<button class="chip on" data-clear="q">“${esc(F.q)}” <span class="x" aria-hidden="true">✕</span></button>` : '';
     const filtersBtn = `<button class="chip" id="filters" aria-expanded="${panelOpen}" aria-controls="panel">${ICON_FILTER}Filters</button>`;
-    $('bar').innerHTML = filtersBtn + qChip + active + sortChip + (PAGE.chips || '');
+    const sortToggle = FRESH
+      ? `<button class="chip" data-sort="top" aria-pressed="${F.sort === 'top'}">Popular</button>`
+        + `<button class="chip" data-sort="new" aria-pressed="${F.sort === 'new'}">Newest</button>`
+      : '';
+    $('bar').innerHTML = filtersBtn + sortToggle + qChip + active + sortChip + (PAGE.chips || '');
     $('panel').hidden = !panelOpen;
     if (panelOpen) $('panel').innerHTML = ORDER.map(k => `<div><h4>${FILTERS[k].label}</h4>${FILTERS[k].opts.map(([val, lab]) =>
       `<button data-f="${k}" data-v="${esc(val)}" aria-pressed="${F[k] === val}">${esc(lab)}</button>`).join('')}</div>`).join('');
@@ -464,6 +480,7 @@ if (PAGE.view === 'list' || PAGE.view === 'later') {
     const t = e.target.closest('button'); if (!t) return;
     if (t.id === 'filters') { panelOpen = !panelOpen; renderBar(); }
     else if (t.id === 'more') { if (DATA) renderList(false); }
+    else if (t.dataset.sort) { if (!DATA) return; F.sort = t.dataset.sort; update(); }
     else if (t.dataset.f) { F[t.dataset.f] = t.dataset.v; update(); }
     else if (t.dataset.clear) { F[t.dataset.clear] = t.dataset.clear === 'sort' ? 'top' : ''; if (t.dataset.clear === 'q') $('q').value = ''; update(); }
     else if (t.classList.contains('later')) {

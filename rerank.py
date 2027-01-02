@@ -20,6 +20,40 @@ CJK = re.compile(r'[\u4e00-\u9fff]')
 LATIN_WORD = re.compile(r'[A-Za-z]{4,}')
 CULTURE = {'Festivals & events', 'Heritage & history', 'Arts & music', 'Traditions & local life', 'Food'}
 GP = re.compile(r'格蘭披治|grand prix', re.I)
+# Homepage "New this week" only: drop political and general-news clips that
+# mention Macao without being travel, food, events, culture or lifestyle.
+POLITICS = re.compile(
+    r'\bxi(?:\s+jinping)?\b|习近平|習近平|'
+    r'china[- ]taiwan|taiwan peace|兩岸|两岸|'
+    r'new year address|新年贺词|新年賀詞|'
+    r'calls for .{0,60}(?:peace|stability|reunif)|'
+    r'chief executive|legislative assembly|policy address|'
+    r'\b(?:diplomacy|sanctions|sovereignty)\b|'
+    r'国务院|國務院|全国人大|全國人大',
+    re.I)
+NEWS_CHANNEL = re.compile(
+    r'^(?:the hindu|bbc(?: news)?|cnn|reuters|associated press|ap news|'
+    r'al jazeera|cgtn|star news|japan news|dws news|france 24(?: english)?)$',
+    re.I)
+TRAVELISH = re.compile(
+    r'travel|vlog|food|eat|meal|festival|firework|heritage|temple|hotel|casino|'
+    r'grand prix|guide|christmas|countdown|light up|egg tart|walking|'
+    r'skyline|ferry|bridge|airport|itinerary|things to do|visit|tourist|'
+    r'flag-raising|ceremony|fireworks|nye|senado|rua|taipa|coloane|cotai|macau tower|'
+    r'historic|journey|rail|hengqin|panda|riviera|c919|flight|wi-?fi|debut|'
+    r'anniversary|celebrate|show|chef|gastronom|dancing water|'
+    r'煙花|美食|旅遊|旅游|酒店|賭場|赌场',
+    re.I)
+
+
+def news_off_topic(title, channel='', desc=''):
+    """True when a clip is political or general news rather than a Macao visit."""
+    blob = f'{title} {desc[:120]}'
+    if POLITICS.search(blob) and not GP.search(title):
+        return True
+    if NEWS_CHANNEL.search(str(channel).strip()) and not TRAVELISH.search(title):
+        return True
+    return False
 
 TOPICS = [  # first match wins; English and Chinese keywords
     ('Grand Prix', r'grand prix|格蘭披治|\bgp\b|\bf3\b|\bfia\b|motorcycle race|racing|guia circuit|賽車'),
@@ -81,6 +115,9 @@ def main():
                 continue
             if SPAM.search(t):
                 dropped['spam'] += 1
+                continue
+            if news_off_topic(t, v.get('channel', ''), v.get('desc', '')):
+                dropped['news/politics'] = dropped.get('news/politics', 0) + 1
                 continue
         # YouTube's API policies require stored data to be refreshed within 30 days.
         fetched = datetime.fromisoformat(v.get('fetched') or now.date().isoformat()).replace(tzinfo=timezone.utc)
