@@ -18,6 +18,7 @@ from pages import (SITE, NAME, TOPICS, SECTIONS, EVENTS, SEASON, SEASONAL_EVENTS
                    PACKAGES, PARTNER_EMAIL, SPONSORS, SOCIAL, GP_HUB, GP_OFFICIAL, FF_HUB, topic_path,
                    START_HERE, ITINERARIES, WHATS_ON, meetmacao)
 from rerank import IN_TITLE, SPAM, OFF_TOPIC, CULTURE, GP, CJK, LATIN_WORD, topic as classify_topic, news_off_topic
+from display import display_title, display_channel, for_display
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'site')
@@ -199,7 +200,8 @@ def card(v):
     href = yt_url(v)
     img = f"https://i.ytimg.com/vi/{v['id']}/{'hqdefault' if v['short'] else 'mqdefault'}.jpg"
     bo = ''
-    lang = {'Chinese': '<span class="lang">中文</span>', 'Portuguese': '<span class="lang">PT</span>'}.get(v['lang'], '')
+    lang = {'Chinese': '<span class="lang">Chinese</span>', 'Portuguese': '<span class="lang">PT</span>'}.get(v['lang'], '')
+    title, channel = display_title(v), display_channel(v['channel'])
     return f"""<article class="card">
       <a class="thumb" href="{href}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
         <img src="{img}" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.remove()">
@@ -207,8 +209,8 @@ def card(v):
       </a>
       <button class="later" data-id="{v['id']}" aria-pressed="false" aria-label="Save to Watch later">{ICON_CLOCK}</button>
       <div class="info">
-        <h3 class="title"><a href="{href}" target="_blank" rel="noopener" title="{E(v['title'])}">{E(v['title'])}</a></h3>
-        <div class="ch">{ICON_CHECK if v['official'] else ''}<span>{E(v['channel'])}</span>{lang}</div>
+        <h3 class="title"><a href="{href}" target="_blank" rel="noopener" title="{E(title)}">{E(title)}</a></h3>
+        <div class="ch">{ICON_CHECK if v['official'] else ''}<span>{E(channel)}</span>{lang}</div>
         <div class="stats">{fmt_n(v['views'])} views • {ago(v['published'])}{bo}</div>
       </div>
     </article>"""
@@ -238,7 +240,7 @@ PUBLISHER = {'@type': 'Organization',
 
 def item_list(videos, n=20):
     return {'@type': 'ItemList', 'numberOfItems': len(videos), 'itemListElement': [
-        {'@type': 'ListItem', 'position': i + 1, 'url': yt_url(v), 'name': v['title']} for i, v in enumerate(videos[:n])]}
+        {'@type': 'ListItem', 'position': i + 1, 'url': yt_url(v), 'name': display_title(v)} for i, v in enumerate(videos[:n])]}
 
 
 
@@ -752,7 +754,7 @@ def guide_ld(guide, videos):
         {'@context': 'https://schema.org', '@type': 'ItemList', 'name': guide['h1'],
          'numberOfItems': len(videos),
          'itemListElement': [
-             {'@type': 'ListItem', 'position': i + 1, 'url': yt_url(v), 'name': v['title']}
+             {'@type': 'ListItem', 'position': i + 1, 'url': yt_url(v), 'name': display_title(v)}
              for i, v in enumerate(videos)]},
     ]
 
@@ -786,10 +788,10 @@ def list_view(videos, head_html, chips, shorts=False, prefix='', limit=None, sor
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 shutil.copytree(os.path.join(HERE, 'static'), OUT)
-json.dump(DATA, open(os.path.join(OUT, 'videos.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+json.dump([for_display(v) for v in DATA], open(os.path.join(OUT, 'videos.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 # Homepage-only rows stay out of ranked/videos.json, but Watch later still needs them
 # even after a video leaves the six homepage picks.
-json.dump(watch_later_extras(),
+json.dump([for_display(v) for v in watch_later_extras()],
           open(os.path.join(OUT, 'new-this-week.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 urls = []
 
@@ -1339,7 +1341,7 @@ about = f"""    <article class="prose">
         <h2>More from Sean Own</h2>
         <div class="sites">
           <a href="https://www.meetmacao.com" target="_blank" rel="noopener"><b>Sean Own</b><span>English Q&amp;A about Macao.</span><span class="u">meetmacao.com</span></a>
-          <a href="https://seanown.org" target="_blank" rel="noopener"><b>翁振軒 Sean Own</b><span>Writing on AI, culture and industry from Macao, in Chinese.</span><span class="u">seanown.org</span></a>
+          <a href="https://seanown.org" target="_blank" rel="noopener"><b>Sean Own</b><span>Writing on AI, culture and industry from Macao, in Chinese.</span><span class="u">seanown.org</span></a>
           <a href="https://gbaeca.org" target="_blank" rel="noopener"><b>GBAECA</b><span>The Greater Bay Area Electronic Commerce Association, in Chinese.</span><span class="u">gbaeca.org</span></a>
         </div>
       </section>
