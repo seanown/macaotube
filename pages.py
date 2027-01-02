@@ -161,6 +161,11 @@ EVENTS = [
      'what': 'Around 150 local food and drink vendors. Open 4pm to 11pm Monday to Thursday, and 3pm to midnight Friday to Sunday.',
      'link': '/food-festival/', 'organizer': ('The United Association of Food and Beverage Merchants of Macao', 'https://www.uafbmm.org.mo'),
      'free': True, 'source': 'https://www.macaotourism.gov.mo/en/events/whatson/14269'},
+    {'name': 'Macau Food Festival 2027', 'when': 'Usually mid-November to early December', 'sort': '2027-11-20',
+     'where': 'Sai Van Lake Square, beside Macau Tower',
+     'what': 'The next edition of the free outdoor food festival. 2027 dates have not been announced; the 26th edition ran 20 November to 6 December 2026.',
+     'link': '/food-festival/', 'organizer': ('The United Association of Food and Beverage Merchants of Macao', 'https://www.uafbmm.org.mo'),
+     'free': True, 'source': 'https://www.macaotourism.gov.mo/en/events/whatson/14269'},
     {'name': 'Macao SAR Establishment Day', 'start': '2026-12-20', 'end': '2026-12-20',
      'where': 'Across the city',
      'what': 'Public holiday marking the return of Macao to China in 1999.',
@@ -385,9 +390,10 @@ GP_HUB = {
         ('Edition', 'The 2027 race is the 74th Macau Grand Prix. The last edition (2026) was the 73rd, with the 58th Macau Motorcycle Grand Prix.'),
         ('Races', 'Macau Grand Prix (FIA FR World Cup), Macau GT Cup (FIA GT World Cup), Macau Guia Race (FIA TCR World Tour), '
                   'FIA F4 World Cup, Macau Motorcycle Grand Prix, Greater Bay Area GT Cup (GT4) and Macau Roadsport Challenge.'),
-        ('Tickets', 'On sale since 9 October through Macau Ticket, Kwong Sing stores, Trip.com, Ctrip and Damai, plus booths by the stands '
-                    'with counters and self-service machines. Practice and qualifying days (19-20 Nov) cost MOP 100 for any stand; race days (21-22 Nov) '
-                    'cost MOP 400 at the Reservoir Stand, MOP 750 at the Grandstand and MOP 1,200 for a reserved seat at the Lisboa Bend. Everyone aged 2 or over needs a ticket.'),
+        ('Tickets', '2027 tickets and prices have not been announced. Last edition (2026): on sale from 9 October through Macau Ticket, '
+                    'Kwong Sing stores, Trip.com, Ctrip and Damai, plus booths by the stands with counters and self-service machines. '
+                    'Practice and qualifying days (19-20 Nov 2026) cost MOP 100 for any stand; race days (21-22 Nov 2026) '
+                    'cost MOP 400 at the Reservoir Stand, MOP 750 at the Grandstand and MOP 1,200 for a reserved seat at the Lisboa Bend. Everyone aged 2 or over needed a ticket.'),
     ],
     'faq': [
         ('When is the Macau Grand Prix 2027?',
@@ -396,16 +402,17 @@ GP_HUB = {
         ('Where is the Macau Grand Prix held?',
          'On the Guia Circuit, a 6.1 km street circuit on the Macao peninsula that has hosted racing since 1954. Its Melco Hairpin is only '
          'about 7 metres wide, one of the tightest corners in international motorsport.'),
-        ('What races are on at the 2026 Macau Grand Prix?',
-         'Seven races: the Macau Grand Prix for the FIA FR World Cup, the Macau GT Cup for the FIA GT World Cup, the Macau Guia Race for the '
-         'FIA TCR World Tour, the FIA F4 World Cup, the 58th Macau Motorcycle Grand Prix, the Greater Bay Area GT Cup and the Macau Roadsport Challenge.'),
+        ('What races are on at the 2027 Macau Grand Prix?',
+         'The 2027 race programme has not been confirmed. The last edition (2026) had seven races: the Macau Grand Prix for the FIA FR World Cup, '
+         'the Macau GT Cup for the FIA GT World Cup, the Macau Guia Race for the FIA TCR World Tour, the FIA F4 World Cup, '
+         'the 58th Macau Motorcycle Grand Prix, the Greater Bay Area GT Cup and the Macau Roadsport Challenge.'),
         ('How do I buy Macau Grand Prix tickets?',
          'Through Macau Ticket (macauticket.com), Kong Seng stores in Macao, outlets in Hong Kong and mainland China, the Trip.com, Ctrip and Damai apps, '
          'and the EGL Tours website. During the event there are ticket booths at the circuit with counters and self-service machines.'),
         ('How much are Macau Grand Prix tickets?',
-         'For 2026, practice and qualifying days (19 and 20 November) cost MOP 100 a day at any stand. On race days (21 and 22 November) '
-         'the Reservoir Stand costs MOP 400, the Grandstand MOP 750 and a reserved seat at the Lisboa Bend MOP 1,200, per person per day. '
-         'Macao residents with a student card, aged 65 or over or with a disability card can buy a MOP 150 Reservoir Stand ticket on race days.'),
+         '2027 prices have not been announced. For the last edition (2026), practice and qualifying days (19 and 20 November) cost MOP 100 a day at any stand. '
+         'On race days (21 and 22 November) the Reservoir Stand cost MOP 400, the Grandstand MOP 750 and a reserved seat at the Lisboa Bend MOP 1,200, per person per day. '
+         'Macao residents with a student card, aged 65 or over or with a disability card could buy a MOP 150 Reservoir Stand ticket on race days.'),
         ('Can I watch the Macau Grand Prix for free?',
          'From 2023 to 2025 the FIA streamed the FR, F3, F4 and GT World Cup races at Macau live on its YouTube channel, and the full replays '
          'are still online; you will find them in the rows above. Check the FIA channel nearer race week to see whether 2027 is streamed too.'),
@@ -426,33 +433,35 @@ GP_HUB = {
 #   https://thebeat.asia/hong-kong/delish/happenings/26th-macau-food-festival (dates, venue, ~150 vendors, opening hours)
 FF_HUB = {
     'path': '/food-festival/',
-    'title': 'Macau Food Festival 2026: Dates, Opening Hours and the Best Videos',
-    'description': 'The 26th Macau Food Festival runs 20 November to 6 December 2026 at Sai Van Lake Square beside Macau Tower. Dates, opening hours, how to get there, and the most-watched videos from past years.',
-    'intro': ('For 17 days every winter, Sai Van Lake Square beside Macau Tower fills with food and drink stalls. '
-              'Entry is free; you pay for what you eat. Here is what to know for this year, and videos from past festivals to see what it is like.'),
+    'title': 'Macau Food Festival 2027: Provisional Dates, Hours and the Best Videos',
+    'description': 'The Macau Food Festival is expected in November 2027 at Sai Van Lake Square beside Macau Tower; 2027 dates are not yet confirmed. The last edition, the 26th, ran 20 November to 6 December 2026. Hours, how to get there, and videos from past years.',
+    'intro': ('Every winter, Sai Van Lake Square beside Macau Tower fills with food and drink stalls. '
+              'Entry is free; you pay for what you eat. Here is what to expect in 2027, and videos from past festivals to see what it is like.'),
     'facts': [
-        ('When', '20 November to 6 December 2026, the 26th edition.'),
-        ('Opening hours', '4pm to 11pm Monday to Thursday; 3pm to midnight Friday to Sunday.'),
+        ('When', '2027: the Macau Food Festival is expected in November 2027; the organiser has not confirmed the dates yet. '
+                 'The last edition, the 26th, ran 20 November to 6 December 2026.'),
+        ('Opening hours', '2027 hours have not been announced. Last edition (2026): 4pm to 11pm Monday to Thursday; 3pm to midnight Friday to Sunday.'),
         ('Where', 'Sai Van Lake Square, on the waterfront beside Macau Tower, on the Macao peninsula.'),
-        ('What', 'Around 150 local food and drink vendors.'),
+        ('What', 'Around 150 local food and drink vendors at the last edition (2026).'),
         ('Entry', 'Free. Stalls take payment for food and drink.'),
-        ('Same week', 'The Macau Grand Prix runs 19-22 November, so the festival\'s first weekend is also race weekend: book hotels early.'),
+        ('Same week', 'The Macau Grand Prix is also expected in November 2027, so the festival\'s opening weekend may again overlap race week: book hotels early.'),
     ],
     'faq': [
-        ('When is the Macau Food Festival 2026?',
-         'The 26th Macau Food Festival runs from 20 November to 6 December 2026.'),
+        ('When is the Macau Food Festival 2027?',
+         'The Macau Food Festival is expected in November 2027. The organiser has not confirmed the dates yet. '
+         'The last edition, the 26th Macau Food Festival, ran from 20 November to 6 December 2026.'),
         ('Where is the Macau Food Festival held?',
          'At Sai Van Lake Square, on the waterfront beside Macau Tower on the Macao peninsula.'),
         ('What are the opening hours?',
-         'From 4pm to 11pm Monday to Thursday, and from 3pm to midnight Friday to Sunday.'),
+         '2027 hours have not been announced. At the last edition (2026), stalls opened from 4pm to 11pm Monday to Thursday, and from 3pm to midnight Friday to Sunday.'),
         ('Is the Macau Food Festival free?',
          'Entry is free. You pay the stalls for what you eat and drink.'),
         ('How many stalls are there?',
-         'Around 150 local food and drink vendors take part this year.'),
+         'The 2027 stall count has not been announced. Around 150 local food and drink vendors took part in the last edition (2026).'),
     ],
     'skip': r'jichangwook|kdrama|wookie|ice cube|2nd biggest|international cities',
     'rows': [
-        ('Recent festivals (2023-2025)', r'2023|2024|2025|23rd|24th|25th'),
+        ('Recent festivals (2023-2026)', r'2023|2024|2025|2026|23rd|24th|25th|26th'),
         ('Walk-throughs and food trips', r'.'),
     ],
 }

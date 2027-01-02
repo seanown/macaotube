@@ -15,7 +15,7 @@ import re
 from datetime import timezone
 from pages import (SITE, NAME, TOPICS, SECTIONS, EVENTS, SEASON, SEASONAL_EVENTS, WINTER_FACTS, WINTER_FAQ,
                    PACKAGES, PARTNER_EMAIL, SPONSORS, SOCIAL, GP_HUB, GP_OFFICIAL, FF_HUB, topic_path)
-from rerank import IN_TITLE, SPAM, OFF_TOPIC, CULTURE, GP, CJK, LATIN_WORD, topic as classify_topic
+from rerank import IN_TITLE, SPAM, OFF_TOPIC, CULTURE, GP, CJK, LATIN_WORD, topic as classify_topic, news_off_topic
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'site')
@@ -35,6 +35,10 @@ assert 'AIza' not in json.dumps(DATA), 'API key must never reach the published s
 TOPIC_ORDER = sorted(TOPICS, key=lambda t: -sum(v['topic'] == t for v in DATA))
 NEW_THIS_WEEK_N = 6
 NEW_THIS_WEEK_DAYS = 7
+RECENT_N = 6
+RECENT_DAYS = 30
+SORT_TOGGLE = ('<button class="chip" data-sort="top" aria-pressed="true">Popular</button>'
+               '<button class="chip" data-sort="new" aria-pressed="false">Newest</button>')
 
 
 def days_since(published):
@@ -79,6 +83,8 @@ def new_this_week_pool():
         if v['official']:
             if OFF_TOPIC.search(t + ' ' + v.get('desc', '')[:120]) and not GP.search(t):
                 continue
+            if news_off_topic(t, v.get('channel', ''), v.get('desc', '')):
+                continue
             if v['views'] < 300 and not recent_official:
                 continue
             if str(v.get('channel', '')).startswith('DSCD') and classify_topic(t) not in CULTURE:
@@ -89,6 +95,8 @@ def new_this_week_pool():
             if SPAM.search(t):
                 continue
             if OFF_TOPIC.search(t + ' ' + v.get('desc', '')[:120]) and not GP.search(t):
+                continue
+            if news_off_topic(t, v.get('channel', ''), v.get('desc', '')):
                 continue
         fetched = dt.datetime.fromisoformat(v.get('fetched') or now.date().isoformat()).replace(tzinfo=timezone.utc)
         if (now - fetched).days > 30:
@@ -377,6 +385,35 @@ def new_this_week_html(videos):
 """
 
 
+def recent_videos(videos, days=RECENT_DAYS, n=RECENT_N):
+    """Newest videos on this listing, used for the static Recently added strip."""
+    recent = []
+    for v in videos:
+        if days_since(v['published']) > days:
+            continue
+        title = v['title']
+        if news_off_topic(title, v.get('channel', '')):
+            continue
+        if (OFF_TOPIC.search(title) or re.search(r'badminton|macau open', title, re.I)) and not GP.search(title):
+            continue
+        recent.append(v)
+    recent.sort(key=lambda v: (v['published'], v['views']), reverse=True)
+    return recent[:n]
+
+
+def recent_html(videos, shorts=False):
+    if not videos:
+        return ''
+    grid = '\n    '.join(card(v) for v in videos)
+    return f"""    <section class="newweek recent" id="recent">
+      <h2>Recently added</h2>
+      <div class="grid{' shorts' if shorts else ''}">
+    {grid}
+      </div>
+    </section>
+"""
+
+
 
 # Written answers for video topics: Meet Macao Q&A (text side of the same guide).
 READ_MORE = {
@@ -624,13 +661,15 @@ def read_text_strip():
     </section>
 """
 
-def list_view(videos, head_html, chips, shorts=False, prefix='', limit=None):
+def list_view(videos, head_html, chips, shorts=False, prefix='', limit=None, sort_toggle=False, prefix_first=True):
     shown = videos[:PAGE_SIZE if limit is None else limit]
     grid = '\n    '.join(card(v) for v in shown)
+    toggle = SORT_TOGGLE if sort_toggle else ''
+    bar = (f'    <div class="bar" id="bar"><button class="chip" id="filters" aria-expanded="false" aria-controls="panel">{ICON_FILTER}Filters</button>{toggle}{chips}</div>\n'
+           f'    <div class="panel" id="panel" hidden></div>\n')
+    body = (prefix + bar) if prefix_first else (bar + prefix)
     return f"""    <div class="head" id="head">{head_html}</div>
-{prefix}    <div class="bar" id="bar"><button class="chip" id="filters" aria-expanded="false" aria-controls="panel">{ICON_FILTER}Filters</button>{chips}</div>
-    <div class="panel" id="panel" hidden></div>
-    <div class="grid{' shorts' if shorts else ''}" id="grid">
+{body}    <div class="grid{' shorts' if shorts else ''}" id="grid">
     {grid}
     </div>
     <button class="more" id="more" hidden>Show more</button>"""
@@ -668,6 +707,8 @@ for key, s in SECTIONS.items():
     chips = topic_chips()
     prefix, shown, page_js = '', min(PAGE_SIZE, len(vids)), {'view': 'list', 'base': s['base'], 'shown': min(PAGE_SIZE, len(vids)), 'chips': chips}
     view_vids = vids
+    extra_html = ''
+    sort_toggle = False
     if key == 'home':
         # New this week wins duplicates; keep the original popular first page and do not backfill.
         view_vids = [v for v in vids[:PAGE_SIZE] if v['id'] not in NEW_THIS_WEEK_IDS]
@@ -676,8 +717,22 @@ for key, s in SECTIONS.items():
         page_js = {'view': 'list', 'base': s['base'], 'shown': shown, 'chips': chips,
                    'home': True, 'exclude': [v['id'] for v in NEW_THIS_WEEK]}
         ld[-1]['mainEntity'] = item_list([v for v in vids if v['id'] not in NEW_THIS_WEEK_IDS])
+    elif key in ('videos', 'shorts', 'official', 'creators'):
+        recent = recent_videos(vids)
+        prefix = recent_html(recent, shorts=key == 'shorts')
+        sort_toggle = True
+        extra_html = read_text_strip()
+        page_js = {'view': 'list', 'base': s['base'], 'shown': min(PAGE_SIZE, len(vids)), 'chips': chips, 'fresh': True}
+        if recent:
+            recent_ids = {v['id'] for v in recent}
+            view_vids = [v for v in vids[:PAGE_SIZE] if v['id'] not in recent_ids]
+            shown = len(view_vids)
+            page_js = {'view': 'list', 'base': s['base'], 'shown': shown, 'chips': chips,
+                       'fresh': True, 'exclude': [v['id'] for v in recent]}
     urls.append(page(s['path'], title=s['title'], description=s['description'], rail_key=key, ld=ld,
-                     view_html=list_view(view_vids, head, chips, shorts=key == 'shorts', prefix=prefix, limit=shown if key == 'home' else None),
+                     view_html=list_view(view_vids, head, chips, shorts=key == 'shorts', prefix=prefix,
+                                         limit=shown if key == 'home' or page_js.get('fresh') else None,
+                                         sort_toggle=sort_toggle, prefix_first=key == 'home' or not prefix) + extra_html,
                      page_js=page_js))
 
 # topic pages
@@ -700,9 +755,19 @@ for t in TOPIC_ORDER:
               {'@type': 'ListItem', 'position': 2, 'name': 'Topics', 'item': SITE + '/topics/'},
               {'@type': 'ListItem', 'position': 3, 'name': t, 'item': SITE + path}]}]
     chips = topic_chips(current=t)
+    recent = recent_videos(vids)
+    prefix = recent_html(recent)
+    view_vids, shown = vids, min(PAGE_SIZE, len(vids))
+    page_js = {'view': 'list', 'base': {'topic': t}, 'shown': shown, 'chips': chips, 'fresh': True}
+    if recent:
+        recent_ids = {v['id'] for v in recent}
+        view_vids = [v for v in vids[:PAGE_SIZE] if v['id'] not in recent_ids]
+        shown = len(view_vids)
+        page_js = {'view': 'list', 'base': {'topic': t}, 'shown': shown, 'chips': chips,
+                   'fresh': True, 'exclude': [v['id'] for v in recent]}
     urls.append(page(path, title=m['title'], description=m['description'], rail_key=f'topic:{t}', ld=ld,
-                     view_html=list_view(vids, head, chips)+read_strip(t),
-                     page_js={'view': 'list', 'base': {'topic': t}, 'shown': min(PAGE_SIZE, len(vids)), 'chips': chips}))
+                     view_html=list_view(view_vids, head, chips, prefix=prefix, limit=shown, sort_toggle=True, prefix_first=False)+read_strip(t),
+                     page_js=page_js))
 
 # topic directory
 mx = max(sum(v['topic'] == t for v in DATA) for t in TOPIC_ORDER)
@@ -923,7 +988,8 @@ for label, pat in F['rows']:
     if len(pick) >= 3:
         ff_used.update(v['id'] for v in pick)
         ff_rows.append((label, pick))
-ff_ev = next((e for e in EVENTS if e['link'] == F['path']), None)
+ff_ev = next((e for e in upcoming() if e.get('link') == F['path'] and 'start' in e), None)
+ff_soon = next((e for e in upcoming() if e.get('link') == F['path']), None)
 ff_html = f"""    <div class="head" id="head">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/whats-on/">What's on</a></nav>
       <h1>Macau Food Festival {TODAY.year}</h1>
@@ -957,6 +1023,20 @@ if ff_ev:
                   'location': {'@type': 'Place', 'name': 'Sai Van Lake Square',
                                'address': {'@type': 'PostalAddress', 'addressLocality': 'Macao', 'addressCountry': 'MO'}},
                   **event_extras(ff_ev)})
+elif ff_soon:
+    # 2027 dates are not confirmed: keep the event current without inventing days.
+    ff_ld.append({'@context': 'https://schema.org', '@type': 'FoodEvent', 'name': ff_soon['name'],
+                  'startDate': str(TODAY.year), 'eventStatus': 'https://schema.org/EventScheduled',
+                  'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+                  'description': ff_soon['what'], 'url': SITE + F['path'], 'image': [SITE + '/og.png'],
+                  'location': {'@type': 'Place', 'name': 'Sai Van Lake Square',
+                               'address': {'@type': 'PostalAddress', 'addressLocality': 'Macao', 'addressCountry': 'MO'}},
+                  'isAccessibleForFree': True,
+                  'organizer': {'@type': 'Organization', 'name': ff_soon['organizer'][0], 'url': ff_soon['organizer'][1]},
+                  'offers': {'@type': 'Offer', 'price': 0, 'priceCurrency': 'MOP',
+                             'availability': 'https://schema.org/InStock',
+                             'url': ff_soon['organizer'][1],
+                             'validFrom': f'{BUILT}T00:00:00+08:00'}})
 urls.append(page(F['path'], title=F['title'], description=F['description'], view_html=ff_html+read_strip('Food'), rail_key='whats-on', ld=ff_ld))
 
 # partner page
