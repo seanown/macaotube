@@ -11,7 +11,7 @@ Macao Government Tourism Office (澳門旅遊局) and the Cultural Affairs Burea
 | Pull every upload from the official channels | `official.py` | ~150 units |
 | Independent creators: 10 "newest" searches (last 14 days), a rotating quarter of the 40 topic searches, and fresh stats for every video in the catalogue | `fetch.py` | ~3,000 units |
 | Filter, classify by topic, score | `rerank.py` | none |
-| Write the web page | `build.py` → `site/index.html` | none |
+| Write the web page | `build.py` → `site/index.html` plus `llms.txt`, `llms-full.txt`, `robots.txt` and `.well-known/agent-card.json` | none |
 
 The free YouTube Data API quota is 10,000 units a day. The creator catalogue
 (`data/creators_seen.json`) only grows: once found, a video stays and its stats
